@@ -708,6 +708,298 @@ textarea {
 
 /* ===== Detalhe de uma atividade (Raquel) ===== */
 
+.activity-page {
+    padding-top: 32px;
+    padding-bottom: 80px;
+    background-color: #ffffff;
+    color: #0a0a0a;
+}
+
+.activity-back {
+    margin-bottom: 24px;
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid #d8d8d8;
+    background-color: #ffffff;
+    color: #0a0a0a;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.btn-back:hover {
+    background-color: #ededed;
+}
+
+/* Cartão principal em duas colunas com Flexbox */
+.activity-detail-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 32px;
+    border: 1px solid #d8d8d8;
+    background-color: #ffffff;
+}
+
+.activity-detail-media {
+    flex: 1 1 42%;
+}
+
+.activity-detail-media a {
+    display: block;
+    background-color: #ededed;
+}
+
+.activity-detail-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.activity-detail-info {
+    flex: 1 1 58%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Etiquetas de categorias */
+.activity-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px 0;
+}
+
+.activity-categories .pill-small {
+    padding: 4px 10px;
+    border: 1px solid #d8d8d8;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #0a0a0a;
+}
+
+.activity-detail-title {
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin: 0 0 12px 0;
+    color: #0a0a0a;
+}
+
+/* Contraste corrigido para #666666 conforme análise de acessibilidade */
+.activity-coordinated {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #666666;
+    margin: 0 0 16px 0;
+}
+
+.activity-meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #555555;
+    margin-bottom: 20px;
+}
+
+.meta-separator {
+    color: #d8d8d8;
+}
+
+/* Etiquetas de competências */
+.activity-competences {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 24px 0;
+}
+
+.activity-competences .pill {
+    padding: 6px 14px;
+    border: 1px solid #d8d8d8;
+    background-color: #f5f5f5;
+    font-size: 13px;
+    font-weight: 500;
+    color: #0a0a0a;
+}
+
+.activity-description {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #0a0a0a;
+    margin: 0 0 16px 0;
+}
+
+.activity-long-description p {
+    font-size: 15px;
+    line-height: 1.65;
+    color: #555555;
+    margin: 0 0 16px 0;
+}
+
+.activity-share-box {
+    margin-top: 16px;
+}
+
+.btn-share-experience {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 12px 24px;
+    background-color: #0a0a0a;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.btn-share-experience:hover {
+    background-color: #222222;
+}
+
+/* Galeria em 3 colunas com Flexbox */
+.activity-gallery-section {
+    margin-top: 56px;
+}
+
+.activity-gallery-title {
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin: 0 0 20px 0;
+}
+
+.activity-gallery-columns {
+    display: flex;
+    gap: 12px;
+}
+
+.gallery-column {
+    flex: 1 1 33.333%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.gallery-item {
+    display: block;
+    background-color: #0a0a0a;
+}
+
+.gallery-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.gallery-item:hover {
+    outline: 2px solid #0a0a0a;
+}
+
+/* Navegação Anterior / Seguinte */
+.activity-prev-next {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid #d8d8d8;
+}
+
+.nav-activity-link {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 44px;
+    padding: 12px 16px;
+    border: 1px solid #d8d8d8;
+    text-decoration: none;
+    color: #0a0a0a;
+    flex: 1 1 48%;
+}
+
+.nav-activity-link:hover {
+    background-color: #ededed;
+}
+
+.nav-next {
+    align-items: flex-end;
+    text-align: right;
+}
+
+.nav-direction {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #555555;
+    margin-bottom: 4px;
+}
+
+.nav-activity-name {
+    font-size: 16px;
+    font-weight: 500;
+    color: #0a0a0a;
+}
+
+/* Responsividade: até 900px passa a uma coluna */
+@media screen and (max-width: 900px) {
+    .activity-detail-card {
+        flex-direction: column;
+        padding: 20px;
+        gap: 24px;
+    }
+
+    .activity-detail-media,
+    .activity-detail-info {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+
+    .activity-detail-title {
+        font-size: 32px;
+    }
+}
+
+/* Responsividade: até 600px */
+@media screen and (max-width: 600px) {
+    .activity-gallery-columns {
+        flex-direction: column;
+    }
+
+    .gallery-column {
+        flex: 1 1 100%;
+    }
+
+    .activity-prev-next {
+        flex-direction: column;
+    }
+
+    .nav-next {
+        align-items: flex-start;
+        text-align: left;
+    }
+}
+
 
 /* ===== Formulário "Share your experience" (Beatriz) ===== */
 
