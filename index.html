@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>EUNICE Portfolio – Student activities and key competences, 2023-2026</title>
     <meta name="description" content="Explore and filter the activities of EUNICE students between 2023 and 2026, and the key competences they develop, in a clean and accessible portfolio.">
-    <meta name="author" content="Ana, Bárbara Oliveira, Beatriz Oliveira and Raquel">
+    <meta name="author" content="Ana Pereira, Bárbara Oliveira, Beatriz Oliveira and Raquel Almeida">
     <meta name="keywords" content="EUNICE, European University, portfolio, student activities, key competences, Erasmus, Alliance Games, volunteering, Viseu">
     <link rel="icon" href="img/favicon.png">
     <link rel="stylesheet" href="css/estilos.css">
@@ -43,12 +43,328 @@
 
     <main id="main">
         <!-- ===== Hero (Ana) =====
-             26/11: "EUNICE Portfolio" (o único h1 da página), "European University", "2023-2026",
+             27/11: "EUNICE Portfolio" (o único h1 da página), "European University", "2023-2026",
              a introdução e o botão "Activities". -->
 
         <!-- ===== Atividades (Bárbara) =====
-             26/11: <section id="activities"> com a introdução, os filtros, o contador e os 26 cartões
-             (activity-1 a activity-26). O id "activities" é o destino da ligação "Activities" do menu. -->
+             Os 26 cartões estão escritos no HTML (activity-1 a activity-26), e o js/filtros.js só os esconde
+             e mostra. O id "activities" é o destino da ligação "Activities" do menu. -->
+        <section class="activities-band" id="activities" aria-labelledby="activities-title">
+            <div class="container">
+                <header class="section-intro">
+                    <div class="section-intro-title">
+                        <h2 id="activities-title">Activities</h2>
+                        <p class="section-eyebrow">Activity archive</p>
+                    </div>
+                    <p class="section-lede">Browse EUNICE student activities by theme, year and competency.</p>
+                </header>
+
+                <div class="filters" id="filters" style="display: none">
+                    <fieldset class="filter-group">
+                        <legend class="filter-heading">Theme</legend>
+                        <button type="button" class="chip" id="theme-all" aria-pressed="false">All</button>
+                        <button type="button" class="chip" id="theme-0" aria-pressed="false">Sports &amp; Health</button>
+                        <button type="button" class="chip" id="theme-1" aria-pressed="false">Social Impact &amp; Volunteering</button>
+                        <button type="button" class="chip" id="theme-2" aria-pressed="false">Culture &amp; Arts</button>
+                        <button type="button" class="chip" id="theme-3" aria-pressed="false">European Values &amp; Inclusion</button>
+                    </fieldset>
+                    <fieldset class="filter-group">
+                        <legend class="filter-heading">Competencies</legend>
+                        <button type="button" class="chip" id="competence-all" aria-pressed="false">All</button>
+                        <button type="button" class="chip" id="competence-0" aria-pressed="false">Cognitive flexibility</button>
+                        <button type="button" class="chip" id="competence-1" aria-pressed="false">Communication</button>
+                        <button type="button" class="chip" id="competence-2" aria-pressed="false">Digital competence</button>
+                        <button type="button" class="chip" id="competence-3" aria-pressed="false">Global intercultural competence</button>
+                        <button type="button" class="chip" id="competence-4" aria-pressed="false">Problem solving</button>
+                        <button type="button" class="chip" id="competence-5" aria-pressed="false">Self-management</button>
+                        <button type="button" class="chip" id="competence-6" aria-pressed="false">Teamworking</button>
+                        <button type="button" class="chip" id="competence-7" aria-pressed="false">Technical competence</button>
+                    </fieldset>
+                    <fieldset class="filter-group">
+                        <legend class="filter-heading">Year</legend>
+                        <button type="button" class="chip" id="year-all" aria-pressed="false">All</button>
+                        <button type="button" class="chip" id="year-0" aria-pressed="false">2023</button>
+                        <button type="button" class="chip" id="year-1" aria-pressed="false">2024</button>
+                        <button type="button" class="chip" id="year-2" aria-pressed="false">2025</button>
+                        <button type="button" class="chip" id="year-3" aria-pressed="false">2026</button>
+                    </fieldset>
+                </div>
+
+                <div class="results-heading">
+                    <p class="results-count" id="results-count" aria-live="polite">26 activities</p>
+                    <button type="button" class="clear-filters" id="clear-filters" style="display: none">Clear filters</button>
+                </div>
+
+                <ul class="activity-grid" id="activity-grid">
+                    <li class="activity-card" id="activity-1">
+                        <img class="activity-image" id="activity-image-1" src="img/activities/eunice-week-card.jpg" alt="" width="640" height="800">
+                        <div class="activity-info">
+                            <h3><a href="activities/eunice-week.html">EUNICE Week</a></h3>
+                            <p class="activity-meta">November 2023 · Hybrid</p>
+                            <ul class="activity-types" aria-label="Themes"><li class="activity-type">Culture &amp; Arts</li><li class="activity-type">European Values &amp; Inclusion</li><li class="activity-type">Social Impact &amp; Volunteering</li></ul>
+                            <p class="activity-card-description">A Europe-wide EUNICE festival bringing students and university communities together through cultural, academic and sporting activities. It fostered European identity, multilingualism, mobility and international collaboration.</p>
+                            <ul class="card-competences" aria-label="Competencies developed"><li class="competence-tag">Cognitive flexibility</li><li class="competence-tag">Problem solving</li><li class="competence-tag">Technical competence</li></ul>
+                        </div>
+                    </li>
+                    <li class="activity-card" id="activity-2">
+                        <img class="activity-image" id="activity-image-2" src="img/activities/e-chess-alliance-games-2023-card.jpg" alt="" width="640" height="480">
+                        <div class="activity-info">
+                            <h3><a href="activities/e-chess-alliance-games-2023.html">E-Chess Tournament – Alliance Games 2023</a></h3>
+                            <p class="activity-meta">November 2023 · Online</p>
+                            <ul class="activity-types" aria-label="Themes"><li class="activity-type">Sports &amp; Health</li></ul>
+                            <p class="activity-card-description">An online Swiss-format chess tournament for students and staff from EUNICE partner universities, fostering friendly competition, intercultural exchange and community engagement.</p>
+                            <ul class="card-competences" aria-label="Competencies developed"><li class="competence-tag">Communication</li><li class="competence-tag">Global intercultural competence</li><li class="competence-tag">Teamworking</li></ul>
+                        </div>
+                    </li>
+                    <li class="activity-card" id="activity-3">
+                        <img class="activity-image" id="activity-image-3" src="img/activities/code-europa-disruptor-dilemma-card.jpg" alt="" width="640" height="800">
+                        <div class="activity-info">
+                            <h3><a href="activities/code-europa-disruptor-dilemma.html">Virtual Escape Room – Code Europa: The Disruptor Dilemma</a></h3>
+                            <p class="activity-meta">May 2024 · Online</p>
+                            <ul class="activity-types" aria-label="Themes"><li class="activity-type">European Values &amp; Inclusion</li><li class="activity-type">Social Impact &amp; Volunteering</li></ul>
+                            <p class="activity-card-description">A virtual escape room where players protected Europe by solving puzzles while learning about EU institutions, democratic participation and European challenges.</p>
+                            <ul class="card-competences" aria-label="Competencies developed"><li class="competence-tag">Self-management</li><li class="competence-tag">Teamworking</li><li class="competence-tag">Technical competence</li></ul>
+                        </div>
+                    </li>
+                    <li class="activity-card" id="activity-4">
+                        <img class="activity-image" id="activity-image-4" src="img/activities/alliance-games-2024-card.jpg" alt="" width="640" height="480">
+                        <div class="activity-info">
+                            <h3><a href="activities/alliance-games-2024.html">Alliance Games 2024</a></h3>
+                            <p class="activity-meta">October 2024 · In-person</p>
+                            <ul class="activity-types" aria-label="Themes"><li class="activity-type">Sports &amp; Health</li><li class="activity-type">Culture &amp; Arts</li></ul>
+                            <p class="activity-card-description">More than 80 EUNICE students met in Valenciennes for mixed volleyball and basketball tournaments, cultural activities and international exchange.</p>
+                            <ul class="card-competences" aria-label="Competencies developed"><li class="competence-tag">Cognitive flexibility</li><li class="competence-tag">Digital competence</li><li class="competence-tag">Global intercultural competence</li></ul>
+                        </div>
+                    </li>
+                    <li class="activity-card" id="activity-5">
+                        <img class="activity-image" id="activity-image-5" src="img/activities/wall-of-femme-2025-card.jpg" alt="" width="640" height="480">
+                        <div class="activity-info">
+                            <h3><a href="activities/wall-of-femme-2025.html">Wall of Femme 2025</a></h3>
+                            <p class="activity-meta">March 2025 · Online</p>
+                            <ul class="activity-types" aria-label="Themes"><li class="activity-type">European Values &amp; Inclusion</li></ul>
+                            <p class="activity-card-description">An International Women&#x27;s Day initiative celebrating inspiring women across EUNICE and sharing their achievements and advice with future generations.</p>
+                            <ul class="card-competences" aria-label="Competencies developed"><li class="competence-tag">Self-management</li></ul>
+                        </div>
+                    </li>
+                    <li class="activity-card" id="activity-6">
+                        <img class="activity-image" id="activity-image-6" src="img/activities/e-chess-2025-card.jpg" alt="" width="640" height="800">
+                        <div class="activity-info">
+                            <h3><a href="activities/e-chess-2025.html">E-Chess Tournament 2025</a></h3>
+                            <p class="activity-meta">May 2025 · Online</p>
+                            <ul class="activity-types" aria-label="Themes"><li class="activity-type">Sports &amp; Health</li></ul>
+                            <p class="activity-card-description">An online chess competition for more than 70 EUNICE students, PhD candidates and staff, promoting strategy, sportsmanship and European cooperation.</p>
+                            <ul class="card-competences" aria-label="Competencies developed"><li class="competence-tag">Global intercultural competence</li><li class="competence-tag">Technical competence</li></ul>
+                        </div>
+                    </li>
+                    <li class="activity-card" id="activity-7">
+                        <img class="activity-image" id="activity-image-7" src="img/activities/eunice-on-route-2025-card.jpg" alt="" width="640" height="480">
+                        <div class="activity-info">
+                            <h3><a href="activities/eunice-on-route-2025.html">EUNICE On Route – Virtual Escape Room 2025</a></h3>
+                            <p class="activity-meta">May 2025 · Online</p>
+                            <ul class="activity-types" aria-label="Themes"><li class="activity-type">Culture &amp; Arts</li><li class="activity-type">European Values &amp; Inclusion</li></ul>
+                            <p class="activity-card-description">A Europe Day virtual escape room taking participants through EUNICE countries to solve cultural puzzles and earn a personalised passport.</p>
+                            <ul class="card-competences" aria-label="Competencies developed"><li class="competence-tag">Communication</li><li class="competence-tag">Global intercultural competence</li><li class="competence-tag">Teamworking</li></ul>
+                        </div>
+                    </li>
+                    <li class="activity-card" id="activity-8">
+                        <img class="activity-image" id="activity-image-8" src="img/activities/palio-2025-card.jpg" alt="" width="640" height="480">
+                        <div class="activity-info">
+                            <h3><a href="activities/palio-2025.html">Palio 2025</a></h3>
+                            <p class="activity-meta">May 2025 · In-person</p>
+                            <ul class="activity-types" aria-label="Themes"><li class="activity-type">Sports &amp; Health</li><li class="activity-type">Culture &amp; Arts</li></ul>
+                            <p class="activity-card-description">Three days of sporting competition in Catania brought EUNICE and Italian students together through teamwork and intercultural exchange.</p>
+                            <ul class="card-competences" aria-label="Competencies developed"><li class="competence-tag">Cognitive flexibility</li><li class="competence-tag">Digital competence</li><li class="competence-tag">Self-management</li><li class="competence-tag">Technical competence</li></ul>
+                        </div>
+                    </li>
+                    <li class="activity-card" id="activity-9">
+                        <img class="activity-image" id="activity-image-9" src="img/activities/eunice-music-concert-card.jpg" alt="" width="640" height="480">
+                        <div class="activity-info">
+                            <h3><a href="activities/eunice-music-concert.html">EUNICE and Music Concert</a></h3>
+                            <p class="activity-meta">May 2025 · In-person</p>
+                            <ul class="activity-types" aria-label="Themes"><li class="activity-type">Culture &amp; Arts</li></ul>
+                            <p class="activity-card-description">A cultural and musical meeting connecting Portuguese and Polish traditions through music, dance and jazz, promoting diversity and exchange across EUNICE.</p>
+                            <ul class="card-competences" aria-label="Competencies developed"><li class="competence-tag">Problem solving</li><li class="competence-tag">Self-management</li><li class="competence-tag">Teamworking</li></ul>
+                        </div>
+                    </li>
+                    <li class="activity-card" id="activity-10">
+                        <img class="activity-image" id="activity-image-10" src="img/activities/volunteering-camp-2025-card.jpg" alt="" width="640" height="480">
+                        <div class="activity-info">
+                            <h3><a href="activities/volunteering-camp-2025.html">Volunteering Camp 2025</a></h3>
+                            <p class="activity-meta">July 2025 · Hybrid</p>
+                            <ul class="activity-types" aria-label="Themes"><li class="activity-type">Social Impact &amp; Volunteering</li></ul>
+                            <p class="activity-card-description">EUNICE&#x27;s First Volunteering Camp brought students to Viseu, Portugal, to work on biodiversity and environmental sustainability. Through fieldwork, workshops and intercultural exchange, participants explored risk management and conservation challenges.</p>
+                            <ul class="card-competences" aria-label="Competencies developed"><li class="competence-tag">Communication</li><li class="competence-tag">Global intercultural competence</li><li class="competence-tag">Teamworking</li></ul>
+                        </div>
+                    </li>
+                    <li class="activity-card" id="activity-11">
+                        <img class="activity-image" id="activity-image-11" src="img/activities/day-of-languages-card.jpg" alt="" width="640" height="480">
+                        <div class="activity-info">
+                            <h3><a href="activities/day-of-languages.html">Day of Languages</a></h3>
+                            <p class="activity-meta">October 2025 · Online</p>
+                            <ul class="activity-types" aria-label="Themes"><li class="activity-type">Culture &amp; Arts</li><li class="activity-type">European Values &amp; Inclusion</li></ul>
+                            <p class="activity-card-description">EUNICE Day of Languages 2025 celebrated Europe&#x27;s linguistic diversity through interactive activities, language taster sessions and cultural events, encouraging participants to explore languages and strengthen intercultural understanding.</p>
+                            <ul class="card-competences" aria-label="Competencies developed"><li class="competence-tag">Self-management</li><li class="competence-tag">Teamworking</li></ul>
+                        </div>
+                    </li>
+                    <li class="activity-card" id="activity-12">
+                        <img class="activity-image" id="activity-image-12" src="img/activities/alliance-games-2025-card.jpg" alt="" width="640" height="480">
+                        <div class="activity-info">
+                            <h3><a href="activities/alliance-games-2025.html">Alliance Games 2025</a></h3>
+                            <p class="activity-meta">November 2025 · In-person</p>
+                            <ul class="activity-types" aria-label="Themes"><li class="activity-type">Sports &amp; Health</li><li class="activity-type">Culture &amp; Arts</li></ul>
+                            <p class="activity-card-description">EUNICE Alliance Games 2025 brought students to Viseu, Portugal, for five days of volleyball, basketball and cultural activities, fostering teamwork, friendship, intercultural exchange and European spirit.</p>
+                            <ul class="card-competences" aria-label="Competencies developed"><li class="competence-tag">Self-management</li><li class="competence-tag">Technical competence</li></ul>
+                        </div>
+                    </li>
+                    <li class="activity-card" id="activity-13">
+                        <img class="activity-image" id="activity-image-13" src="img/activities/wall-of-femme-2026-card.jpg" alt="" width="640" height="800">
+                        <div class="activity-info">
+                            <h3><a href="activities/wall-of-femme-2026.html">International Women&#x27;s Day – Wall of Femme 2026</a></h3>
+                            <p class="activity-meta">March 2026 · Online</p>
+                            <ul class="activity-types" aria-label="Themes"><li class="activity-type">European Values &amp; Inclusion</li></ul>
+                            <p class="activity-card-description">International Women&#x27;s Day 2026 celebrated ten inspiring EUNICE students, highlighting their achievements, resilience and ambitions while promoting gender equality and empowering future generations.</p>
+                            <ul class="card-competences" aria-label="Competencies developed"><li class="competence-tag">Cognitive flexibility</li><li class="competence-tag">Self-management</li><li class="competence-tag">Technical competence</li></ul>
+                        </div>
+                    </li>
+                    <li class="activity-card" id="activity-14">
+                        <img class="activity-image" id="activity-image-14" src="img/activities/football-tournament-card.jpg" alt="" width="640" height="480">
+                        <div class="activity-info">
+                            <h3><a href="activities/football-tournament.html">Football Tournament</a></h3>
+                            <p class="activity-meta">March 2026 · In-person</p>
+                            <ul class="activity-types" aria-label="Themes"><li class="activity-type">Sports &amp; Health</li></ul>
+                            <p class="activity-card-description">Two EUNICE teams took part in the 2026 edition, with students from UPHF, the University of Cantabria, Poznan University of Technology and the Polytechnic University of Viseu.</p>
+                            <ul class="card-competences" aria-label="Competencies developed"><li class="competence-tag">Cognitive flexibility</li><li class="competence-tag">Problem solving</li><li class="competence-tag">Technical competence</li></ul>
+                        </div>
+                    </li>
+                    <li class="activity-card" id="activity-15">
+                        <img class="activity-image" id="activity-image-15" src="img/activities/celebration-earth-day-card.jpg" alt="" width="640" height="480">
+                        <div class="activity-info">
+                            <h3><a href="activities/celebration-earth-day.html">Celebration of Earth Day</a></h3>
+                            <p class="activity-meta">April 2026 · In-person</p>
+                            <ul class="activity-types" aria-label="Themes"><li class="activity-type">Social Impact &amp; Volunteering</li></ul>
+                            <p class="activity-card-description">Earth Day 2026 highlighted EUNICE&#x27;s commitment to sustainability, encouraging students and staff to reflect on environmental challenges and promote responsible actions for a greener future.</p>
+                            <ul class="card-competences" aria-label="Competencies developed"><li class="competence-tag">Communication</li><li class="competence-tag">Digital competence</li><li class="competence-tag">Global intercultural competence</li></ul>
+                        </div>
+                    </li>
+                    <li class="activity-card" id="activity-16">
+                        <img class="activity-image" id="activity-image-16" src="img/activities/eunice-odyssey-card.jpg" alt="" width="640" height="480">
+                        <div class="activity-info">
+                            <h3><a href="activities/eunice-odyssey.html">EUNICE Odyssey</a></h3>
+                            <p class="activity-meta">May 2026 · Hybrid</p>
+                            <ul class="activity-types" aria-label="Themes"><li class="activity-type">Culture &amp; Arts</li><li class="activity-type">European Values &amp; Inclusion</li></ul>
+                            <p class="activity-card-description">A virtual escape room taking players on a time-travel adventure across the ten EUNICE countries, with an on-campus activity at the University of Cantabria.</p>
+                            <ul class="card-competences" aria-label="Competencies developed"><li class="competence-tag">Communication</li><li class="competence-tag">Global intercultural competence</li><li class="competence-tag">Teamworking</li></ul>
+                        </div>
+                    </li>
+                    <li class="activity-card" id="activity-17">
+                        <img class="activity-image" id="activity-image-17" src="img/activities/palio-2026-card.jpg" alt="" width="640" height="480">
+                        <div class="activity-info">
+                            <h3><a href="activities/palio-2026.html">Palio 2026</a></h3>
+                            <p class="activity-meta">May 2026 · In-person</p>
+                            <ul class="activity-types" aria-label="Themes"><li class="activity-type">Sports &amp; Health</li><li class="activity-type">Culture &amp; Arts</li></ul>
+                            <p class="activity-card-description">On the occasion of Palio d&#x27;Ateneo 2026, EUNICE brought students from across the alliance to Catania for three days of sport, cultural exchange and community-building, strengthening European friendships through shared experiences.</p>
+                            <ul class="card-competences" aria-label="Competencies developed"><li class="competence-tag">Communication</li><li class="competence-tag">Global intercultural competence</li><li class="competence-tag">Teamworking</li></ul>
+                        </div>
+                    </li>
+                    <li class="activity-card" id="activity-18">
+                        <img class="activity-image" id="activity-image-18" src="img/activities/running-day-2026-card.jpg" alt="" width="640" height="800">
+                        <div class="activity-info">
+                            <h3><a href="activities/running-day-2026.html">EUNICE Running Day</a></h3>
+                            <p class="activity-meta">June 2026 · Hybrid</p>
+                            <ul class="activity-types" aria-label="Themes"><li class="activity-type">Sports &amp; Health</li></ul>
+                            <p class="activity-card-description">EUNICE Running Day 2026 encouraged students and staff across the alliance to take part in walking and running challenges, promoting wellbeing, healthy lifestyles and community spirit.</p>
+                            <ul class="card-competences" aria-label="Competencies developed"><li class="competence-tag">Self-management</li><li class="competence-tag">Teamworking</li><li class="competence-tag">Technical competence</li></ul>
+                        </div>
+                    </li>
+                    <li class="activity-card" id="activity-19">
+                        <img class="activity-image" id="activity-image-19" src="img/activities/eunice-playlist-card.jpg" alt="" width="640" height="480">
+                        <div class="activity-info">
+                            <h3><a href="activities/eunice-playlist.html">EUNICE Playlist</a></h3>
+                            <p class="activity-meta">June 2026 · Online</p>
+                            <ul class="activity-types" aria-label="Themes"><li class="activity-type">Culture &amp; Arts</li></ul>
+                            <p class="activity-card-description">For European Music Day, each partner university chose songs for a shared EUNICE playlist, showcasing Europe&#x27;s cultural and linguistic diversity and inviting everyone to discover new artists.</p>
+                            <ul class="card-competences" aria-label="Competencies developed"><li class="competence-tag">Communication</li><li class="competence-tag">Digital competence</li><li class="competence-tag">Global intercultural competence</li></ul>
+                        </div>
+                    </li>
+                    <li class="activity-card" id="activity-20">
+                        <img class="activity-image" id="activity-image-20" src="img/activities/volunteering-camp-2026-card.jpg" alt="" width="640" height="480">
+                        <div class="activity-info">
+                            <h3><a href="activities/volunteering-camp-2026.html">Volunteering Camp 2026 – Green Makers Camp</a></h3>
+                            <p class="activity-meta">July 2026 · In-person</p>
+                            <ul class="activity-types" aria-label="Themes"><li class="activity-type">Culture &amp; Arts</li><li class="activity-type">Social Impact &amp; Volunteering</li></ul>
+                            <p class="activity-card-description">The Green Makers Camp brought together 18 passionate students from across the EUNICE alliance for a hands-on journey through sustainability, heritage, and community.</p>
+                            <ul class="card-competences" aria-label="Competencies developed"><li class="competence-tag">Problem solving</li><li class="competence-tag">Self-management</li><li class="competence-tag">Teamworking</li></ul>
+                        </div>
+                    </li>
+                    <li class="activity-card" id="activity-21">
+                        <img class="activity-image" id="activity-image-21" src="img/activities/volunteering-camp-kalamata-2026-card.jpg" alt="" width="640" height="800">
+                        <div class="activity-info">
+                            <h3><a href="activities/volunteering-camp-kalamata-2026.html">Volunteering Camp 2026 – Sustainable and Inclusive Societies for a Better Future</a></h3>
+                            <p class="activity-meta">July 2026 · Hybrid</p>
+                            <ul class="activity-types" aria-label="Themes"><li class="activity-type">Social Impact &amp; Volunteering</li><li class="activity-type">European Values &amp; Inclusion</li></ul>
+                            <p class="activity-card-description">This camp brought together EUNICE students from different universities for volunteering focused on sustainability, inclusion and community engagement, helping local communities while building social responsibility and connections across the alliance.</p>
+                            <ul class="card-competences" aria-label="Competencies developed"><li class="competence-tag">Cognitive flexibility</li><li class="competence-tag">Problem solving</li><li class="competence-tag">Teamworking</li></ul>
+                        </div>
+                    </li>
+                    <li class="activity-card" id="activity-22">
+                        <img class="activity-image" id="activity-image-22" src="img/activities/week-of-languages-2026-card.jpg" alt="" width="640" height="480">
+                        <div class="activity-info">
+                            <h3><a href="activities/week-of-languages-2026.html">Week of Languages</a></h3>
+                            <p class="activity-meta">October–November 2026 · In-person</p>
+                            <ul class="activity-types" aria-label="Themes"><li class="activity-type">Culture &amp; Arts</li><li class="activity-type">European Values &amp; Inclusion</li></ul>
+                            <p class="activity-card-description">Temporary description: more information about the Week of Languages 2026, hosted by BTU and UMONS, will be added soon.</p>
+                            <ul class="card-competences" aria-label="Competencies developed"><li class="competence-tag">Communication</li><li class="competence-tag">Global intercultural competence</li><li class="competence-tag">Teamworking</li></ul>
+                        </div>
+                    </li>
+                    <li class="activity-card" id="activity-23">
+                        <img class="activity-image" id="activity-image-23" src="img/activities/world-food-day-2026-card.jpg" alt="" width="640" height="800">
+                        <div class="activity-info">
+                            <h3><a href="activities/world-food-day-2026.html">World Food Day</a></h3>
+                            <p class="activity-meta">October 2026 · In-person</p>
+                            <ul class="activity-types" aria-label="Themes"><li class="activity-type">Social Impact &amp; Volunteering</li><li class="activity-type">Culture &amp; Arts</li></ul>
+                            <p class="activity-card-description">Temporary description: more information about World Food Day 2026, hosted by UNICT, will be added soon.</p>
+                            <ul class="card-competences" aria-label="Competencies developed"><li class="competence-tag">Communication</li><li class="competence-tag">Global intercultural competence</li><li class="competence-tag">Teamworking</li></ul>
+                        </div>
+                    </li>
+                    <li class="activity-card" id="activity-24">
+                        <img class="activity-image" id="activity-image-24" src="img/activities/e-sports-2026-card.jpg" alt="" width="640" height="480">
+                        <div class="activity-info">
+                            <h3><a href="activities/e-sports-2026.html">E-Sports</a></h3>
+                            <p class="activity-meta">October–November 2026 · In-person</p>
+                            <ul class="activity-types" aria-label="Themes"><li class="activity-type">Sports &amp; Health</li></ul>
+                            <p class="activity-card-description">Temporary description: more information about the E-sports activity, hosted by UPHF, will be added soon.</p>
+                            <ul class="card-competences" aria-label="Competencies developed"><li class="competence-tag">Digital competence</li><li class="competence-tag">Problem solving</li><li class="competence-tag">Teamworking</li></ul>
+                        </div>
+                    </li>
+                    <li class="activity-card" id="activity-25">
+                        <img class="activity-image" id="activity-image-25" src="img/activities/alliance-games-2026-card.jpg" alt="" width="640" height="480">
+                        <div class="activity-info">
+                            <h3><a href="activities/alliance-games-2026.html">Alliance Games 2026</a></h3>
+                            <p class="activity-meta">October 2026 · In-person</p>
+                            <ul class="activity-types" aria-label="Themes"><li class="activity-type">Sports &amp; Health</li><li class="activity-type">Culture &amp; Arts</li></ul>
+                            <p class="activity-card-description">EUNICE Alliance Games 2026 brought more than 100 students to Santander for basketball, volleyball and cultural activities hosted by the University of Cantabria.</p>
+                            <ul class="card-competences" aria-label="Competencies developed"><li class="competence-tag">Communication</li><li class="competence-tag">Self-management</li><li class="competence-tag">Teamworking</li></ul>
+                        </div>
+                    </li>
+                    <li class="activity-card" id="activity-26">
+                        <img class="activity-image" id="activity-image-26" src="img/activities/day-of-people-with-disabilities-2026-card.jpg" alt="" width="640" height="800">
+                        <div class="activity-info">
+                            <h3><a href="activities/day-of-people-with-disabilities-2026.html">International Day of People with Disabilities</a></h3>
+                            <p class="activity-meta">December 2026 · In-person</p>
+                            <ul class="activity-types" aria-label="Themes"><li class="activity-type">Sports &amp; Health</li><li class="activity-type">European Values &amp; Inclusion</li></ul>
+                            <p class="activity-card-description">Temporary description: more information about this activity, including the host university, will be added soon.</p>
+                            <ul class="card-competences" aria-label="Competencies developed"><li class="competence-tag">Communication</li><li class="competence-tag">Global intercultural competence</li><li class="competence-tag">Teamworking</li></ul>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="empty-state" id="empty-state" style="display: none">
+                    <p class="empty-state-kicker">No results</p>
+                    <h3>Try different filters.</h3>
+                    <button type="button" id="empty-clear-filters">Clear filters</button>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- ===== Rodapé (Beatriz) ===== -->
@@ -70,5 +386,6 @@
     <!-- O js/pesquisa.js (Ana) entra a seguir ao js/dados.js a 5/12. -->
     <script>var raizDoSite = "";</script>
     <script src="js/dados.js"></script>
+    <script src="js/filtros.js"></script>
 </body>
 </html>
