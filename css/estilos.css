@@ -276,6 +276,101 @@ textarea {
 
 /* ===== Pesquisa global (Ana) ===== */
 
+.global-search {
+    border-bottom: 1px solid #d8d8d8;
+    background-color: #f5f5f5;
+}
+
+.global-search-inner {
+    max-width: 1408px;
+    margin: 0 auto;
+    padding: 32px 24px 40px;
+}
+
+.global-search-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #555555;
+}
+
+.global-search-input {
+    display: block;
+    width: 100%;
+    height: 48px;
+    padding: 8px 14px;
+    border: 1px solid #0a0a0a;
+    background-color: #ffffff;
+    font-size: 16px;
+}
+
+.global-search-message {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #555555;
+}
+
+.global-search-results {
+    margin-top: 16px;
+    max-height: 360px;
+    overflow-y: auto;
+    border-top: 1px solid #d8d8d8;
+    background-color: #ffffff;
+}
+
+.global-search-results:empty {
+    display: none;
+}
+
+.global-search-item {
+    border-bottom: 1px solid #d8d8d8;
+}
+
+.global-search-link {
+    display: flex;
+    flex-direction: column;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+.global-search-link:hover,
+.global-search-link:focus {
+    background-color: #ededed;
+}
+
+.global-search-type {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #2a9db5;
+    margin-bottom: 4px;
+}
+
+.global-search-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #0a0a0a;
+}
+
+.global-search-detail {
+    margin-top: 2px;
+    font-size: 13px;
+    color: #555555;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@media screen and (max-width: 900px) {
+    .global-search-inner {
+        padding: 24px 16px 32px;
+    }
+}
+
 
 /* ===== Hero (Ana) ===== */
 .home-hero {
