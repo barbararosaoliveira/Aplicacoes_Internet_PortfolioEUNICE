@@ -1,181 +1,188 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EUNICE Week — EUNICE Portfolio</title>
-    <meta name="description" content="A Europe-wide EUNICE festival bringing students and university communities together through cultural, academic and sporting activities, promoting European identity, multilingualism and mobility.">
-    <link rel="icon" href="../img/favicon.png" type="image/png">
-    <link rel="stylesheet" href="../css/estilos.css">
-</head>
-<body>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>EUNICE Week — EUNICE Portfolio</title>
+        <meta name="description" content="A Europe-wide EUNICE festival bringing students and university communities together through cultural, academic and sporting activities, promoting European identity, multilingualism and mobility.">
+        <link rel="icon" href="../img/favicon.png" type="image/png">
+        <link rel="stylesheet" href="../css/estilos.css">
+    </head>
+    <body>
 
-    <a href="#main-content" class="skip-link">Skip to content</a>
+        <a href="#main-content" class="skip-link">Skip to content</a>
 
-    <header class="site-header">
-        <div class="header-inner">
-            <a class="header-brand" href="index.html"><img src="../img/eunice-logo.png" alt="EUNICE European University, home" width="142" height="57"></a>
-            <nav class="main-nav" aria-label="Main navigation">
-                <a href="../index.html#activities" aria-current="page">Activities</a>
-                <a class="nav-link" href="../competencies.html"><span class="nav-label-desktop">Competencies</span><span class="nav-label-mobile">Skills</span></a>
-                <a class="nav-link" href="share-your-experience.html"><span class="nav-label-desktop">Share your experience</span><span class="nav-label-mobile">Share</span></a>
-            </nav>
-            <!-- A lupa fica escondida até o js/pesquisa.js (Ana) a mostrar: sem JavaScript, não faria nada. -->
-            <button type="button" class="header-search" id="search-toggle" aria-expanded="false" aria-controls="global-search" style="display: none"><img id="search-toggle-icon" src="../img/icons/search.svg" alt="Open search" width="18" height="18"></button>
-        </div>
-        <div class="header-gradient"></div>
-        <!-- Painel da pesquisa global: fica escondido até o js/pesquisa.js (Ana) o abrir. -->
-        <section class="global-search" id="global-search" aria-label="Global search" style="display: none">
-            <div class="global-search-inner">
-                <form id="search-form" role="search">
-                    <label class="global-search-label" for="search-input">Search the entire site</label>
-                    <input type="search" id="search-input" class="global-search-input" placeholder="Search for any word or number" autocomplete="off">
-                </form>
-                <p class="global-search-message" id="search-message" aria-live="polite">Search activities, dates, formats, locations, categories or competencies.</p>
-                <ul class="global-search-results" id="search-results"></ul>
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="header-brand" href="index.html"><img src="../img/eunice-logo.png" alt="EUNICE European University, home" width="142" height="57"></a>
+                <nav class="main-nav" aria-label="Main navigation">
+                    <a class="nav-link active" href="../index.html#activities" aria-current="page">Activities</a>
+                    <a class="nav-link" href="../competencies.html"><span class="nav-label-desktop">Competencies</span><span class="nav-label-mobile">Skills</span></a>
+                    <a class="nav-link" href="share-your-experience.html"><span class="nav-label-desktop">Share your experience</span><span class="nav-label-mobile">Share</span></a>
+                </nav>
+                <!-- A lupa fica escondida até o js/pesquisa.js (Ana) a mostrar: sem JavaScript, não faria nada. -->
+                <button type="button" class="header-search" id="search-toggle" aria-expanded="false" aria-controls="global-search" style="display: none"><img id="search-toggle-icon" src="../img/icons/search.svg" alt="Open search" width="18" height="18"></button>
             </div>
-        </section>
-    </header>
+            <div class="header-gradient"></div>
+            <!-- Painel da pesquisa global: fica escondido até o js/pesquisa.js (Ana) o abrir. -->
+            <section class="global-search" id="global-search" aria-label="Global search" style="display: none">
+                <div class="global-search-inner">
+                    <form id="search-form" role="search">
+                        <label class="global-search-label" for="search-input">Search the entire site</label>
+                        <input type="search" id="search-input" class="global-search-input" placeholder="Search for any word or number" autocomplete="off">
+                    </form>
+                    <p class="global-search-message" id="search-message" aria-live="polite">Search activities, dates, formats, locations, categories or competencies.</p>
+                    <ul class="global-search-results" id="search-results"></ul>
+                </div>
+            </section>
+        </header>
 
-    <main id="main-content" class="activity-page">
-        <div class="container">
-            
-            <!-- Botão de voltar para a lista de atividades -->
-            <div class="activity-back">
-                <a href="../index.html#activities" class="btn-back" aria-label="Back to activities">
-                    <img src="../img/icons/arrow-left.svg" alt="" width="20" height="20">
-                    <span>Back to activities</span>
-                </a>
-            </div>
-
-            <!-- Bloco de detalhe em duas colunas -->
-            <article class="activity-detail-card">
+        <main id="main-content" class="activity-page">
+            <div class="container">
                 
-                <!-- Coluna Esquerda: Imagem principal -->
-                <div class="activity-detail-media">
-                    <a href="../img/activities/eunice-week.jpg" target="_blank" rel="noopener">
-                        <img src="../img/activities/eunice-week.jpg" alt="EUNICE Week poster and event presentation">
+                <!-- Botão de voltar para a lista de atividades -->
+                <div class="activity-back">
+                    <a href="../index.html#activities" class="btn-back" aria-label="Back to activities">
+                        <img src="../img/icons/arrow-left.svg" alt="" width="20" height="20">
+                        <span>Back to activities</span>
                     </a>
                 </div>
 
-                <!-- Coluna Direita: Informação e textos -->
-                <div class="activity-detail-info">
+                <!-- Bloco de detalhe em duas colunas -->
+                <article class="activity-detail-card">
                     
-                    <!-- Categorias -->
-                    <ul class="activity-categories" aria-label="Themes">
-                        <li class="pill pill-small">Culture &amp; Arts</li>
-                        <li class="pill pill-small">European Values &amp; Inclusion</li>
-                        <li class="pill pill-small">Social Impact &amp; Volunteering</li>
-                    </ul>
-
-                    <h1 class="activity-detail-title">EUNICE Week</h1>
-
-                    <p class="activity-coordinated">
-                        Coordinated by all EUNICE universities, All EUNICE partner universities
-                    </p>
-
-                    <div class="activity-meta-line">
-                        <span>November 2023</span>
-                        <span class="meta-separator" aria-hidden="true">|</span>
-                        <span>Hybrid</span>
+                    <!-- Coluna Esquerda: Imagem principal -->
+                    <div class="activity-detail-media">
+                        <a href="../img/activities/eunice-week.jpg" target="_blank" rel="noopener">
+                            <img src="../img/activities/eunice-week.jpg" alt="EUNICE Week poster and event presentation">
+                        </a>
                     </div>
 
-                    <!-- Competências -->
-                    <ul class="activity-competences" aria-label="Key competences">
-                        <li class="pill">Cognitive flexibility</li>
-                        <li class="pill">Problem solving</li>
-                        <li class="pill">Technical competence</li>
-                    </ul>
+                    <!-- Coluna Direita: Informação e textos -->
+                    <div class="activity-detail-info">
+                        
+                        <!-- Categorias -->
+                        <ul class="activity-categories" aria-label="Themes">
+                            <li class="pill pill-small">Culture &amp; Arts</li>
+                            <li class="pill pill-small">European Values &amp; Inclusion</li>
+                            <li class="pill pill-small">Social Impact &amp; Volunteering</li>
+                        </ul>
 
-                    <!-- Descrição principal -->
-                    <p class="activity-description">
-                        A Europe-wide EUNICE festival bringing students and university communities together through cultural, academic and sporting activities, promoting European identity, multilingualism and mobility.
-                    </p>
+                        <h1 class="activity-detail-title">EUNICE Week</h1>
 
-                    <!-- Texto longo (sem JS aparece todo visível) -->
-                    <div id="activity-long-text" class="activity-long-description">
-                        <p>
-                            The third edition opened with the Alliance Games: a mixed volleyball tournament in Poznań in October and an online chess tournament in November. Throughout November, the universities took turns hosting online EUNICE Days events, from a gastronomy and geology workshop by the University of Cantabria to a live performance of Orphée et Eurydice by UPHF and a round table on European identity hosted by UMONS.
+                        <p class="activity-coordinated">
+                            Coordinated by all EUNICE universities, All EUNICE partner universities
                         </p>
+
+                        <div class="activity-meta-line">
+                            <span>November 2023</span>
+                            <span class="meta-separator" aria-hidden="true">|</span>
+                            <span>Hybrid</span>
+                        </div>
+
+                        <!-- Competências -->
+                        <ul class="activity-competences" aria-label="Key competences">
+                            <li class="pill">Cognitive flexibility</li>
+                            <li class="pill">Problem solving</li>
+                            <li class="pill">Technical competence</li>
+                        </ul>
+
+                        <!-- Descrição principal -->
+                        <p class="activity-description">
+                            A Europe-wide EUNICE festival bringing students and university communities together through cultural, academic and sporting activities, promoting European identity, multilingualism and mobility.
+                        </p>
+
+                        <!-- Texto longo (sem JS aparece todo visível) -->
+                        <div id="activity-long-text" class="activity-long-description">
+                            <p>
+                                The third edition opened with the Alliance Games: a mixed volleyball tournament in Poznań in October and an online chess tournament in November. Throughout November, the universities took turns hosting online EUNICE Days events, from a gastronomy and geology workshop by the University of Cantabria to a live performance of Orphée et Eurydice by UPHF and a round table on European identity hosted by UMONS.
+                            </p>
+                        </div>
+
+                        <button type="button" id="btn-toggle-description" class="btn-show-more" aria-expanded="false" aria-controls="activity-long-text" hidden> Show more &darr;</button>
+
+                        <!-- Ligação para partilhar experiência (guarda ID 1 na semana 2) -->
+                        <div class="activity-share-box">
+                            <a href="../share-your-experience.html" class="btn-share-experience" data-activity-id="1">
+                                Share your experience
+                            </a>
+                        </div>
+
                     </div>
+                </article>
 
-                    <!-- Ligação para partilhar experiência (guarda ID 1 na semana 2) -->
-                    <div class="activity-share-box">
-                        <a href="../share-your-experience.html" class="btn-share-experience" data-activity-id="1">
-                            Share your experience
-                        </a>
+                <!-- Galeria de 6 fotografias (1 da atividade + 5 de Culture & Arts) em 3 colunas -->
+                <section class="activity-gallery-section" aria-labelledby="gallery-heading">
+                    <h2 id="gallery-heading" class="activity-gallery-title">Photographs</h2>
+                    
+                    <div class="activity-gallery-columns">
+                        <!-- Coluna 1 -->
+                        <div class="gallery-column">
+                            <a href="../img/activities/eunice-week.jpg" class="gallery-item" target="_blank" rel="noopener">
+                                <img src="../img/activities/eunice-week-thumb.jpg" alt="EUNICE Week main event visual">
+                            </a>
+                            <a href="../img/gallery/culture-and-arts-3.jpg" class="gallery-item" target="_blank" rel="noopener">
+                                <img src="../img/gallery/culture-and-arts-3-thumb.jpg" alt="Cultural festival photograph 3">
+                            </a>
+                        </div>
+
+                        <!-- Coluna 2 -->
+                        <div class="gallery-column">
+                            <a href="../img/gallery/culture-and-arts-1.jpg" class="gallery-item" target="_blank" rel="noopener">
+                                <img src="../img/gallery/culture-and-arts-1-thumb.jpg" alt="Cultural festival photograph 1">
+                            </a>
+                            <a href="../img/gallery/culture-and-arts-4.jpg" class="gallery-item" target="_blank" rel="noopener">
+                                <img src="../img/gallery/culture-and-arts-4-thumb.jpg" alt="Cultural festival photograph 4">
+                            </a>
+                        </div>
+
+                        <!-- Coluna 3 -->
+                        <div class="gallery-column">
+                            <a href="../img/gallery/culture-and-arts-2.jpg" class="gallery-item" target="_blank" rel="noopener">
+                                <img src="../img/gallery/culture-and-arts-2-thumb.jpg" alt="Cultural festival photograph 2">
+                            </a>
+                            <a href="../img/gallery/culture-and-arts-5.jpg" class="gallery-item" target="_blank" rel="noopener">
+                                <img src="../img/gallery/culture-and-arts-5-thumb.jpg" alt="Cultural festival photograph 5">
+                            </a>
+                        </div>
                     </div>
+                </section>
 
-                </div>
-            </article>
+                <!-- Navegação Anterior / Seguinte (do início volta à 26ª atividade) -->
+                <nav class="activity-prev-next" aria-label="Activities navigation">
+                    <a href="day-of-people-with-disabilities-2026.html" class="nav-activity-link nav-prev">
+                        <span class="nav-direction">&larr; Previous activity</span>
+                        <span class="nav-activity-name">International Day of People with Disabilities</span>
+                    </a>
 
-            <!-- Galeria de 6 fotografias (1 da atividade + 5 de Culture & Arts) em 3 colunas -->
-            <section class="activity-gallery-section" aria-labelledby="gallery-heading">
-                <h2 id="gallery-heading" class="activity-gallery-title">Photographs</h2>
-                
-                <div class="activity-gallery-columns">
-                    <!-- Coluna 1 -->
-                    <div class="gallery-column">
-                        <a href="../img/activities/eunice-week.jpg" class="gallery-item" target="_blank" rel="noopener">
-                            <img src="../img/activities/eunice-week-thumb.jpg" alt="EUNICE Week main event visual">
-                        </a>
-                        <a href="../img/gallery/culture-and-arts-3.jpg" class="gallery-item" target="_blank" rel="noopener">
-                            <img src="../img/gallery/culture-and-arts-3-thumb.jpg" alt="Cultural festival photograph 3">
-                        </a>
-                    </div>
+                    <a href="e-chess-alliance-games-2023.html" class="nav-activity-link nav-next">
+                        <span class="nav-direction">Next activity &rarr;</span>
+                        <span class="nav-activity-name">E-Chess Tournament – Alliance Games 2023</span>
+                    </a>
+                </nav>
 
-                    <!-- Coluna 2 -->
-                    <div class="gallery-column">
-                        <a href="../img/gallery/culture-and-arts-1.jpg" class="gallery-item" target="_blank" rel="noopener">
-                            <img src="../img/gallery/culture-and-arts-1-thumb.jpg" alt="Cultural festival photograph 1">
-                        </a>
-                        <a href="../img/gallery/culture-and-arts-4.jpg" class="gallery-item" target="_blank" rel="noopener">
-                            <img src="../img/gallery/culture-and-arts-4-thumb.jpg" alt="Cultural festival photograph 4">
-                        </a>
-                    </div>
-
-                    <!-- Coluna 3 -->
-                    <div class="gallery-column">
-                        <a href="../img/gallery/culture-and-arts-2.jpg" class="gallery-item" target="_blank" rel="noopener">
-                            <img src="../img/gallery/culture-and-arts-2-thumb.jpg" alt="Cultural festival photograph 2">
-                        </a>
-                        <a href="../img/gallery/culture-and-arts-5.jpg" class="gallery-item" target="_blank" rel="noopener">
-                            <img src="../img/gallery/culture-and-arts-5-thumb.jpg" alt="Cultural festival photograph 5">
-                        </a>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Navegação Anterior / Seguinte (do início volta à 26ª atividade) -->
-            <nav class="activity-prev-next" aria-label="Activities navigation">
-                <a href="day-of-people-with-disabilities-2026.html" class="nav-activity-link nav-prev">
-                    <span class="nav-direction">&larr; Previous activity</span>
-                    <span class="nav-activity-name">International Day of People with Disabilities</span>
-                </a>
-
-                <a href="e-chess-alliance-games-2023.html" class="nav-activity-link nav-next">
-                    <span class="nav-direction">Next activity &rarr;</span>
-                    <span class="nav-activity-name">E-Chess Tournament – Alliance Games 2023</span>
-                </a>
-            </nav>
-
-        </div>
-    </main>
-
-    <!-- ===== Rodapé (Beatriz) ===== -->
-    <footer class="site-footer">
-        <div class="footer-layout">
-            <ul class="footer-socials" aria-label="Social media">
-                <li><a class="footer-social-icon" href="https://eunice-university.eu/" target="_blank"><img src="../img/icons/rss.svg" alt="Visit the EUNICE website (opens in a new tab)" width="16" height="16"></a></li>
-                <li><a class="footer-social-icon" href="https://www.youtube.com/@euniceuniversity" target="_blank"><img src="../img/icons/youtube.svg" alt="Visit EUNICE on YouTube (opens in a new tab)" width="16" height="16"></a></li>
-                <li><a class="footer-social-icon" href="https://www.facebook.com/euniceuniversity" target="_blank"><img src="../img/icons/facebook.svg" alt="Visit EUNICE on Facebook (opens in a new tab)" width="16" height="16"></a></li>
-                <li><a class="footer-social-icon" href="https://www.instagram.com/eunice_uni_/" target="_blank"><img src="../img/icons/instagram.svg" alt="Visit EUNICE on Instagram (opens in a new tab)" width="16" height="16"></a></li>
-            </ul>
-            <div class="footer-legal">
-                <p class="footer-disclaimer">The content of this website represents the views of the authors only and is their sole responsibility. The European Commission and the Agency do not accept any responsibility for use that may be made of the information it contains.</p>
-                <p class="footer-meta"><span>© 2026 EUNICE Portfolio · EUNICE European University</span> <span>Legal notice / Privacy policy</span></p>
             </div>
-        </div>
-    </footer>
+        </main>
 
-    <!-- Scripts obrigatórios no fim da página conforme o plano -->
+        <!-- ===== Rodapé (Beatriz) ===== -->
+        <footer class="site-footer">
+            <div class="footer-layout">
+                <ul class="footer-socials" aria-label="Social media">
+                    <li><a class="footer-social-icon" href="https://eunice-university.eu/" target="_blank"><img src="../img/icons/rss.svg" alt="Visit the EUNICE website (opens in a new tab)" width="16" height="16"></a></li>
+                    <li><a class="footer-social-icon" href="https://www.youtube.com/@euniceuniversity" target="_blank"><img src="../img/icons/youtube.svg" alt="Visit EUNICE on YouTube (opens in a new tab)" width="16" height="16"></a></li>
+                    <li><a class="footer-social-icon" href="https://www.facebook.com/euniceuniversity" target="_blank"><img src="../img/icons/facebook.svg" alt="Visit EUNICE on Facebook (opens in a new tab)" width="16" height="16"></a></li>
+                    <li><a class="footer-social-icon" href="https://www.instagram.com/eunice_uni_/" target="_blank"><img src="../img/icons/instagram.svg" alt="Visit EUNICE on Instagram (opens in a new tab)" width="16" height="16"></a></li>
+                </ul>
+                <div class="footer-legal">
+                    <p class="footer-disclaimer">The content of this website represents the views of the authors only and is their sole responsibility. The European Commission and the Agency do not accept any responsibility for use that may be made of the information it contains.</p>
+                    <p class="footer-meta"><span>© 2026 EUNICE Portfolio · EUNICE European University</span> <span>Legal notice / Privacy policy</span></p>
+                </div>
+            </div>
+        </footer>
+
+            <script>var raizDoSite = "../";</script>
+            <script src="../js/dados.js"></script>
+            <script src="../js/pesquisa.js"></script>
+            <script src="../js/detalhe.js"></script>
+    </body>
+</html>

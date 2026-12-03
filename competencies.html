@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competencies — EUNICE Portfolio</title>
+    <meta name="description" content="Key Competences for the real world developed across EUNICE student activities.">
+    <link rel="icon" href="img/favicon.png" type="image/png">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+<!-- ===== Cabeçalho (Beatriz) =====
+         Igual em todas as páginas. Na página em que se está, a ligação do menu leva a classe "active" e
+         aria-current="page". Em activities/, os caminhos começam por "../". -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="header-brand" href="index.html"><img src="img/eunice-logo.png" alt="EUNICE European University, home" width="142" height="57"></a>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a class="nav-link" href="index.html#activities">Activities</a>
+                <a class="nav-link active" href="competencies.html" aria-current="page"><span class="nav-label-desktop">Competencies</span><span class="nav-label-mobile">Skills</span></a>
+                <a class="nav-link" href="share-your-experience.html"><span class="nav-label-desktop">Share your experience</span><span class="nav-label-mobile">Share</span></a>
+            </nav>
+            <!-- A lupa fica escondida até o js/pesquisa.js (Ana) a mostrar: sem JavaScript, não faria nada. -->
+            <button type="button" class="header-search" id="search-toggle" aria-expanded="false" aria-controls="global-search" style="display: none"><img id="search-toggle-icon" src="img/icons/search.svg" alt="Open search" width="18" height="18"></button>
+        </div>
+        <div class="header-gradient"></div>
+        <!-- Painel da pesquisa global: fica escondido até o js/pesquisa.js (Ana) o abrir. -->
+        <section class="global-search" id="global-search" aria-label="Global search" style="display: none">
+            <div class="global-search-inner">
+                <form id="search-form" role="search">
+                    <label class="global-search-label" for="search-input">Search the entire site</label>
+                    <input type="search" id="search-input" class="global-search-input" placeholder="Search for any word or number" autocomplete="off">
+                </form>
+                <p class="global-search-message" id="search-message" aria-live="polite">Search activities, dates, formats, locations, categories or competencies.</p>
+                <ul class="global-search-results" id="search-results"></ul>
+            </div>
+        </section>
+    </header>
+
+    <main id="main-content" class="competencies-page">
+        <div class="container">
+            
+            <header class="competencies-header">
+                <h1 class="competencies-title">Key Competences for<br>the real world.</h1>
+            </header>
+
+            <!-- Lista das 8 competências pela ordem exata do site original -->
+            <ul class="competencies-list">
+
+                <!-- 1. Cognitive flexibility -->
+                <li class="competence-row competence-red">
+                    <div class="competence-info">
+                        <h2 class="competence-name">
+                            <a href="index.html#activities" class="competence-link" data-competence="Cognitive flexibility">
+                                Cognitive flexibility
+                            </a>
+                        </h2>
+                        <p class="competence-desc">
+                            The broad range of abilities that enable individuals to adapt to, and act effectively in, new or unexpected situations, to bring problem-solving abilities to bear and to find creative solutions.
+                        </p>
+                    </div>
+                    <span class="competence-count">6 activities</span>
+                </li>
+
+                <!-- 2. Communication -->
+                <li class="competence-row competence-orange">
+                    <div class="competence-info">
+                        <h2 class="competence-name">
+                            <a href="index.html#activities" class="competence-link" data-competence="Communication">
+                                Communication
+                            </a>
+                        </h2>
+                        <p class="competence-desc">
+                            The ability to convey both verbal and written information clearly between individuals and groups and to adapt formats and contents to different audiences and purposes.
+                        </p>
+                    </div>
+                    <span class="competence-count">11 activities</span>
+                </li>
+
+                <!-- 3. Digital competence -->
+                <li class="competence-row competence-yellow">
+                    <div class="competence-info">
+                        <h2 class="competence-name">
+                            <a href="index.html#activities" class="competence-link" data-competence="Digital competence">
+                                Digital competence
+                            </a>
+                        </h2>
+                        <p class="competence-desc">
+                            The ability to use digital technologies critically and responsibly for learning and work. This could range from data visualisation and basic programming skills to data engineering, understanding and writing algorithms, and analysing large data sets.
+                        </p>
+                    </div>
+                    <span class="competence-count">5 activities</span>
+                </li>
+
+                <!-- 4. Global intercultural competence -->
+                <li class="competence-row competence-green">
+                    <div class="competence-info">
+                        <h2 class="competence-name">
+                            <a href="index.html#activities" class="competence-link" data-competence="Global intercultural competence">
+                                Global intercultural competence
+                            </a>
+                        </h2>
+                        <p class="competence-desc">
+                            This encompasses foreign language skills, the knowledge required to understand how global society functions, the ability to interact effectively and appropriately with people from different cultural backgrounds, and also to collaborate with them to find solutions to global problems.
+                        </p>
+                    </div>
+                    <span class="competence-count">12 activities</span>
+                </li>
+
+                <!-- 5. Problem solving -->
+                <li class="competence-row competence-blue">
+                    <div class="competence-info">
+                        <h2 class="competence-name">
+                            <a href="index.html#activities" class="competence-link" data-competence="Problem solving">
+                                Problem solving
+                            </a>
+                        </h2>
+                        <p class="competence-desc">
+                            The ability to identify and define problems, generate solutions, evaluate the options and to implement the chosen solution.
+                        </p>
+                    </div>
+                    <span class="competence-count">6 activities</span>
+                </li>
+
+                <!-- 6. Self-management -->
+                <li class="competence-row competence-purple">
+                    <div class="competence-info">
+                        <h2 class="competence-name">
+                            <a href="index.html#activities" class="competence-link" data-competence="Self-management">
+                                Self-management
+                            </a>
+                        </h2>
+                        <p class="competence-desc">
+                            The ability to organise and carry out activities without direct supervision, to be able to take responsibility, to set priorities independently and to act strategically and ethically.
+                        </p>
+                    </div>
+                    <span class="competence-count">10 activities</span>
+                </li>
+
+                <!-- 7. Teamworking -->
+                <li class="competence-row competence-lime">
+                    <div class="competence-info">
+                        <h2 class="competence-name">
+                            <a href="index.html#activities" class="competence-link" data-competence="Teamworking">
+                                Teamworking
+                            </a>
+                        </h2>
+                        <p class="competence-desc">
+                            The interrelated abilities that help individuals cooperate effectively in group settings, including emotional intelligence, communication and negotiation skills.
+                        </p>
+                    </div>
+                    <span class="competence-count">16 activities</span>
+                </li>
+
+                <!-- 8. Technical competence -->
+                <li class="competence-row competence-red">
+                    <div class="competence-info">
+                        <h2 class="competence-name">
+                            <a href="index.html#activities" class="competence-link" data-competence="Technical competence">
+                                Technical competence
+                            </a>
+                        </h2>
+                        <p class="competence-desc">
+                            This could include specialised and sectoral expertise (i.e. knowledge and methodologies required in a specific profession), as well as the practical ability to use and handle technical equipment.
+                        </p>
+                    </div>
+                    <span class="competence-count">8 activities</span>
+                </li>
+
+            </ul>
+        </div>
+    </main>
+
+    <!-- ===== Rodapé (Beatriz) ===== -->
+    <footer class="site-footer">
+        <div class="footer-layout">
+            <ul class="footer-socials" aria-label="Social media">
+                <li><a class="footer-social-icon" href="https://eunice-university.eu/" target="_blank"><img src="img/icons/rss.svg" alt="Visit the EUNICE website (opens in a new tab)" width="16" height="16"></a></li>
+                <li><a class="footer-social-icon" href="https://www.youtube.com/@euniceuniversity" target="_blank"><img src="img/icons/youtube.svg" alt="Visit EUNICE on YouTube (opens in a new tab)" width="16" height="16"></a></li>
+                <li><a class="footer-social-icon" href="https://www.facebook.com/euniceuniversity" target="_blank"><img src="img/icons/facebook.svg" alt="Visit EUNICE on Facebook (opens in a new tab)" width="16" height="16"></a></li>
+                <li><a class="footer-social-icon" href="https://www.instagram.com/eunice_uni_/" target="_blank"><img src="img/icons/instagram.svg" alt="Visit EUNICE on Instagram (opens in a new tab)" width="16" height="16"></a></li>
+            </ul>
+            <div class="footer-legal">
+                <p class="footer-disclaimer">The content of this website represents the views of the authors only and is their sole responsibility. The European Commission and the Agency do not accept any responsibility for use that may be made of the information it contains.</p>
+                <p class="footer-meta"><span>© 2026 EUNICE Portfolio · EUNICE European University</span> <span>Legal notice / Privacy policy</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts obrigatórios no fim da página -->
+    <script>
+        var raizDoSite = "";
+    </script>
+    <script src="js/dados.js"></script>
+    <script src="js/pesquisa.js"></script>
+    <script src="js/competencias.js"></script>
+</body>
+</html>
