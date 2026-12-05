@@ -127,11 +127,23 @@ textarea {
 
 /* ===== Cabeçalho (Beatriz) ===== */
 
-/* O cabeçalho não fica fixo no topo: desce com a página. O position: relative serve de referência ao painel
-   da pesquisa (secção da Ana), que abre por baixo dele. */
+/* O cabeçalho fica fixo no topo e por cima do resto da página (z-index), como no original, com fundo
+   branco opaco. Quando a pesquisa abre, o painel (secção da Ana) fica dentro dele, por cima da página. */
 .site-header {
-    position: relative;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
     background-color: #ffffff;
+}
+
+/* Como o cabeçalho fixo sai do fluxo da página, o <main> começa no topo. O contorno de cima, branco e com a
+   altura do cabeçalho (78 px, 70 px abaixo de 900 px e 64 px abaixo de 600 px), fica escondido por baixo
+   dele e empurra o conteúdo para baixo do cabeçalho. É um contorno, e não um padding, porque o padding-top
+   do <main> é o espaço de cada página (ex.: .activity-page). */
+main {
+    border-top: 78px solid #ffffff;
 }
 
 /* Logótipo à esquerda e menu e lupa à direita, na largura do conteúdo (1360 px).
@@ -145,13 +157,13 @@ textarea {
     padding: 0 24px;
 }
 
+/* O logótipo tem 57 px de altura (no telemóvel, a ligação passa a ter 44 px, ver abaixo). */
 .header-brand {
     display: flex;
     align-items: center;
-    min-height: 44px;
 }
 
-.header-brand img {
+.header-brand > img {
     display: block;
     width: 142px;
 }
@@ -166,13 +178,15 @@ textarea {
     margin-left: auto;
 }
 
+/* Cada ligação é uma pílula com 44 px de altura (o border-radius é metade da altura). */
 .nav-link {
     display: flex;
     flex-shrink: 0;
     align-items: center;
-    min-height: 44px;
+    height: 44px;
     margin-left: 8px;
     padding: 0 18px;
+    border-radius: 22px;
     font-size: 14px;
     font-weight: 600;
     text-decoration: none;
@@ -194,7 +208,7 @@ textarea {
     display: none;
 }
 
-/* Botão da pesquisa global (a lupa). Começa escondido (style="display: none" no HTML) e é o
+/* Botão da pesquisa global (a lupa), redondo. Começa escondido (style="display: none" no HTML) e é o
    js/pesquisa.js (Ana) que o mostra, com display: flex. */
 .header-search {
     align-items: center;
@@ -203,10 +217,11 @@ textarea {
     height: 44px;
     margin-left: 10px;
     border: 0;
+    border-radius: 50%;
     background-color: #ffffff;
 }
 
-.header-search img {
+.header-search > img {
     display: block;
     width: 18px;
     height: 18px;
@@ -223,6 +238,10 @@ textarea {
 }
 
 @media screen and (max-width: 900px) {
+    main {
+        border-top-width: 70px;
+    }
+
     .header-inner {
         height: 67px;
     }
@@ -238,14 +257,23 @@ textarea {
     }
 }
 
-/* Telemóvel: logótipo mais pequeno e os textos curtos do menu. */
+/* Telemóvel: logótipo mais pequeno (42 px de altura, dentro de uma ligação com 44 px) e os textos curtos
+   do menu. */
 @media screen and (max-width: 600px) {
+    main {
+        border-top-width: 64px;
+    }
+
     .header-inner {
         height: 61px;
         padding: 0 16px;
     }
 
-    .header-brand img {
+    .header-brand {
+        height: 44px;
+    }
+
+    .header-brand > img {
         width: 104px;
     }
 
@@ -267,7 +295,7 @@ textarea {
         margin-left: 2px;
     }
 
-    .header-search img {
+    .header-search > img {
         width: 17px;
         height: 17px;
     }
@@ -1183,14 +1211,14 @@ textarea {
 }
 
 /* O título da página tem o tamanho dos títulos das secções da página inicial. */
-.share-page .section-intro h1 {
+.share-page > .container > .section-intro > .section-intro-title > h1 {
     font-size: 68px;
     font-weight: 500;
     line-height: 0.95;
     letter-spacing: -3.7px;
 }
 
-.share-page .section-intro {
+.share-page > .container > .section-intro {
     padding-bottom: 56px;
 }
 
@@ -1240,7 +1268,7 @@ textarea {
     font-weight: 400;
 }
 
-/* Caixas de texto e listas: contorno de 1 px e pelo menos 44 px de altura, para se acertar com o dedo.
+/* Caixas de texto e listas: contorno de 1 px, cantos de 8 px e 44 px de altura, para se acertar com o dedo.
    A letra fica nos 16 px porque, com menos, o Safari do iPhone aumenta a página ao escrever.
    O foco é o contorno do próprio navegador, como no resto do site. */
 .form-input,
@@ -1251,6 +1279,7 @@ textarea {
     height: 44px;
     padding: 8px 12px;
     border: 1px solid #d8d8d8;
+    border-radius: 8px;
     background-color: #ffffff;
     font-size: 16px;
 }
@@ -1302,11 +1331,12 @@ textarea {
     font-weight: 600;
 }
 
-/* Botão de enviar: preto, como o botão do hero. */
+/* Botão de enviar: pílula preta, como o botão do hero (o border-radius é metade da altura). */
 .form-submit {
     height: 56px;
     padding: 0 26px;
     border: 0;
+    border-radius: 28px;
     background-color: #0a0a0a;
     color: #ffffff;
     font-size: 16px;
@@ -1364,17 +1394,19 @@ textarea {
 }
 
 /* As competências do testemunho, em pílulas (as .activity-type da Base). */
-.testimonial .activity-types {
+.testimonial > .activity-types {
     display: flex;
     flex-wrap: wrap;
     margin-top: 12px;
 }
 
+/* "Remove": pílula branca com contorno. */
 .testimonial-remove {
     height: 44px;
     margin-top: 8px;
     padding: 0 14px;
     border: 1px solid #d8d8d8;
+    border-radius: 22px;
     background-color: #ffffff;
     font-size: 13px;
 }
@@ -1405,7 +1437,7 @@ textarea {
 }
 
 @media screen and (max-width: 600px) {
-    .share-page .section-intro h1 {
+    .share-page > .container > .section-intro > .section-intro-title > h1 {
         font-size: 44px;
         letter-spacing: -2.4px;
     }
@@ -1422,14 +1454,15 @@ textarea {
 
 /* Redes sociais à esquerda e aviso legal ao centro da página. As redes sociais ocupam 218 px (quatro
    ícones e as margens), e o padding da direita tem mais 218 px do que o da esquerda (44 px), para o
-   aviso legal ficar ao centro. */
+   aviso legal ficar ao centro.
+   Os 40 px de cima e de baixo, com o aviso legal em duas linhas (55 px), dão os 135 px do original. Se o
+   aviso precisar de mais linhas, o rodapé cresce com ele. */
 .footer-layout {
     display: flex;
     align-items: center;
     max-width: 1448px;
-    min-height: 135px;
     margin: 0 auto;
-    padding: 0 262px 0 44px;
+    padding: 40px 262px 40px 44px;
 }
 
 .footer-socials {
@@ -1437,10 +1470,11 @@ textarea {
     margin: 0 21px 0 -3px;
 }
 
-.footer-socials li {
+.footer-socials > li {
     margin: 0 3px;
 }
 
+/* Ícones redondos de 44 px. */
 .footer-social-icon {
     display: flex;
     align-items: center;
@@ -1448,13 +1482,14 @@ textarea {
     width: 44px;
     height: 44px;
     border: 1px solid #d8d8d8;
+    border-radius: 50%;
 }
 
 .footer-social-icon:hover {
     border-color: #0a0a0a;
 }
 
-.footer-social-icon img {
+.footer-social-icon > img {
     display: block;
     width: 16px;
     height: 16px;
@@ -1485,7 +1520,7 @@ textarea {
     text-transform: uppercase;
 }
 
-.footer-meta span {
+.footer-meta > span {
     margin: 0 6px;
 }
 
@@ -1493,7 +1528,6 @@ textarea {
 @media screen and (max-width: 900px) {
     .footer-layout {
         flex-direction: column;
-        min-height: 0;
         padding: 24px 32px 28px;
     }
 

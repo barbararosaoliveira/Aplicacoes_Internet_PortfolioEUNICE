@@ -38,6 +38,12 @@ var ID_DO_CAMPO = {
     consentimento: "field-consent"
 };
 
+// Tira os espaços (e as mudanças de linha) do princípio e do fim de um texto, com uma expressão regular:
+// ^\s+ são os espaços do princípio e \s+$ os do fim. Ex.: "  Ana  " passa a "Ana".
+function semEspacosNasPontas(texto) {
+    return texto.replace(/^\s+|\s+$/g, "");
+}
+
 function procurarAtividade(id) {
     for (var i = 0; i < atividades.length; i++) {
         if (atividades[i].id === id) {
@@ -189,7 +195,7 @@ class ShareExperienceForm extends React.Component {
         if (estado.atividade === "") {
             erros.atividade = "Choose the activity you took part in.";
         }
-        if (estado.nome.trim().length < MINIMO_NOME) {
+        if (semEspacosNasPontas(estado.nome).length < MINIMO_NOME) {
             erros.nome = "Enter your name.";
         }
         if (estado.universidade === "") {
@@ -198,7 +204,7 @@ class ShareExperienceForm extends React.Component {
         if (estado.competencias.length === 0) {
             erros.competencias = "Choose at least one competence.";
         }
-        if (estado.texto.trim().length < MINIMO_TEXTO) {
+        if (semEspacosNasPontas(estado.texto).length < MINIMO_TEXTO) {
             erros.texto = "Write at least " + MINIMO_TEXTO + " characters.";
         }
         if (estado.consentimento !== "yes") {
@@ -251,11 +257,11 @@ class ShareExperienceForm extends React.Component {
         var novo = {
             id: Date.now(),
             activityId: parseInt(estado.atividade, 10),
-            name: estado.nome.trim(),
+            name: semEspacosNasPontas(estado.nome),
             university: estado.universidade,
             rating: estado.avaliacao,
             competences: estado.competencias,
-            text: estado.texto.trim(),
+            text: semEspacosNasPontas(estado.texto),
             date: dataDeHoje()
         };
 

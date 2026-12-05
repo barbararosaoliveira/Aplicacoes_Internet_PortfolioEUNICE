@@ -62,7 +62,8 @@ var competencias = [
   }
 ];
 
-// Universidades da aliança EUNICE que aparecem no site (lista do formulário).
+// As 10 universidades da aliança EUNICE (lista do formulário). A University of Vaasa não tem sigla no site
+// da EUNICE nem no da própria universidade, por isso fica só com o nome.
 var universidades = [
   "Brandenburg University of Technology Cottbus–Senftenberg (BTU)",
   "Karlstad University (KAU)",
@@ -72,7 +73,8 @@ var universidades = [
   "University of Cantabria (UC)",
   "University of Catania (UNICT)",
   "University of Mons (UMONS)",
-  "University of the Peloponnese (UoP)"
+  "University of the Peloponnese (UoP)",
+  "University of Vaasa"
 ];
 
 // Páginas que a pesquisa global também encontra.
