@@ -11,8 +11,7 @@
 //                  mensagem de sucesso) e o CSS do formulário e da lista (só no estilos.css)   <- feito
 //   F3 (Beatriz e Bárbara)   testes e correções
 //
-// As competências são botões que se ligam e desligam (como os filtros) e o consentimento é uma lista
-// "Yes"/"No".
+// As competências e o consentimento são caixas de seleção (<input type="checkbox">).
 //
 // A validação é toda feita aqui (os campos não têm "required"), para as mensagens serem sempre as do site.
 // Cada erro é um <p id="erro-<campo>"> por baixo do campo, ligado a ele com aria-describedby, e o campo
@@ -27,7 +26,7 @@ var MINIMO_TEXTO = 30;
 var MAXIMO_TEXTO = 600;
 
 // Os campos que se validam, pela ordem do formulário (o foco vai para o primeiro que tiver erro), e o id
-// do elemento que recebe esse foco. Nas competências, é o primeiro botão.
+// do elemento que recebe esse foco. Nas competências, é a primeira caixa de seleção.
 var CAMPOS_VALIDADOS = ["atividade", "nome", "universidade", "competencias", "texto", "consentimento"];
 var ID_DO_CAMPO = {
     atividade: "field-activity",
@@ -53,29 +52,47 @@ function procurarAtividade(id) {
     return null;
 }
 
-// Data de hoje no formato AAAA-MM-DD.
+// Data de hoje no formato AAAA-MM-DD. O Date() dá um texto como "Thu Dec 10 2026 15:30:00 GMT+0000 (...)":
+// o mês são as letras 4 a 6, o dia as 8 e 9 (sempre com dois algarismos) e o ano as 11 a 14.
+// O número do mês é a posição do nome em MESES, a dividir por 3, mais 1 (ex.: "Dec" está na 33, e dá 12).
+var MESES = "JanFebMarAprMayJunJulAugSepOctNovDec";
+
 function dataDeHoje() {
-    var hoje = new Date();
-    var mes = hoje.getMonth() + 1;
-    var dia = hoje.getDate();
-    return hoje.getFullYear() + "-" + (mes < 10 ? "0" + mes : mes) + "-" + (dia < 10 ? "0" + dia : dia);
+    var hoje = Date();
+    var mes = MESES.indexOf(hoje.slice(4, 7)) / 3 + 1;
+    return hoje.slice(11, 15) + "-" + (mes < 10 ? "0" + mes : mes) + "-" + hoje.slice(8, 10);
 }
 
-// Um testemunho lido do localStorage só se usa se tiver todos os campos com o tipo certo.
+// Testes ao que vem do localStorage, que pode ter sido mudado à mão.
+// Um número inteiro é igual ao parseInt dele (o de um texto, como "5", é o número 5, que não é igual a "5").
+function ehInteiro(valor) {
+    return valor === parseInt(valor, 10);
+}
+
+// Um texto fica igual quando se lhe junta "" (um número, um objeto, o null ou o undefined passam a outro texto).
+function ehTexto(valor) {
+    return valor === valor + "";
+}
+
+// Uma lista tem um length inteiro e o método push (um texto também tem length, mas não tem push).
+function ehLista(valor) {
+    return valor !== undefined && valor !== null && ehInteiro(valor.length) && valor.push !== undefined;
+}
+
+// Um testemunho lido do localStorage só se usa se tiver todos os campos com o tipo certo e a nota de 1 a 5.
 function testemunhoValido(t) {
-    if (t === null || typeof t !== "object") {
+    if (t === undefined || t === null) {
         return false;
     }
-    if (typeof t.id !== "number" || typeof t.activityId !== "number" || typeof t.name !== "string" ||
-        typeof t.university !== "string" || typeof t.rating !== "number" || typeof t.text !== "string" ||
-        typeof t.date !== "string") {
+    if (!ehInteiro(t.id) || !ehInteiro(t.activityId) || !ehTexto(t.name) || !ehTexto(t.university) ||
+        !ehInteiro(t.rating) || t.rating < 1 || t.rating > 5 || !ehTexto(t.text) || !ehTexto(t.date)) {
         return false;
     }
-    if (t.competences === null || typeof t.competences !== "object" || typeof t.competences.length !== "number") {
+    if (!ehLista(t.competences)) {
         return false;
     }
     for (var i = 0; i < t.competences.length; i++) {
-        if (typeof t.competences[i] !== "string") {
+        if (!ehTexto(t.competences[i])) {
             return false;
         }
     }
@@ -83,21 +100,42 @@ function testemunhoValido(t) {
 }
 
 // Lê os testemunhos guardados. Se o texto guardado estiver estragado, o JSON.parse dá erro dentro da
-// Promise, e ela é rejeitada (catch) em vez de o erro parar a página.
+// Promise, e ela é rejeitada (catch) em vez de o erro parar a página. Um testemunho com um id repetido
+// fica de fora, porque o "Remove" apagava os dois.
 function lerTestemunhos() {
     return new Promise(function (resolve) {
         var texto = localStorage.getItem(CHAVE_TESTEMUNHOS);
         var guardados = texto === null ? [] : JSON.parse(texto);
         var lista = [];
-        if (guardados !== null && typeof guardados === "object" && typeof guardados.length === "number") {
+        if (ehLista(guardados)) {
             for (var i = 0; i < guardados.length; i++) {
-                if (testemunhoValido(guardados[i])) {
+                if (testemunhoValido(guardados[i]) && !idUsado(lista, guardados[i].id)) {
                     lista.push(guardados[i]);
                 }
             }
         }
         resolve(lista);
     });
+}
+
+function idUsado(lista, id) {
+    for (var i = 0; i < lista.length; i++) {
+        if (lista[i].id === id) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// O id de um testemunho novo é o maior id da lista mais 1 (1 se a lista estiver vazia).
+function novoId(lista) {
+    var maior = 0;
+    for (var i = 0; i < lista.length; i++) {
+        if (lista[i].id > maior) {
+            maior = lista[i].id;
+        }
+    }
+    return maior + 1;
 }
 
 function gravarTestemunhos(lista) {
@@ -113,6 +151,7 @@ class ShareExperienceForm extends React.Component {
         this.state = estado;
         this.alterar = this.alterar.bind(this);
         this.alternarCompetencia = this.alternarCompetencia.bind(this);
+        this.alterarConsentimento = this.alterarConsentimento.bind(this);
         this.enviar = this.enviar.bind(this);
         this.remover = this.remover.bind(this);
     }
@@ -126,7 +165,7 @@ class ShareExperienceForm extends React.Component {
             avaliacao: 3,       // de 1 a 5
             competencias: [],   // nomes das competências escolhidas
             texto: "",
-            consentimento: "",  // "", "yes" ou "no"
+            consentimento: "",  // "yes" com a caixa marcada, "" sem ela
             erros: {}           // uma mensagem por campo com erro (ex.: { nome: "Enter your name." })
         };
     }
@@ -184,6 +223,14 @@ class ShareExperienceForm extends React.Component {
         var self = this;
         this.setState({ competencias: lista, mensagem: "" }, function () {
             self.revalidar("competencias");
+        });
+    }
+
+    // Marca ou desmarca o consentimento. Numa caixa de seleção, o que muda é o checked, e não o value.
+    alterarConsentimento(evento) {
+        var self = this;
+        this.setState({ consentimento: evento.target.checked ? "yes" : "", mensagem: "" }, function () {
+            self.revalidar("consentimento");
         });
     }
 
@@ -255,7 +302,7 @@ class ShareExperienceForm extends React.Component {
         }
 
         var novo = {
-            id: Date.now(),
+            id: novoId(estado.testemunhos),
             activityId: parseInt(estado.atividade, 10),
             name: semEspacosNasPontas(estado.nome),
             university: estado.universidade,
@@ -345,23 +392,26 @@ class ShareExperienceForm extends React.Component {
         }
         opcoesUniversidades.push(h("option", { key: "other", value: "Other" }, "Other"));
 
-        var botoesCompetencias = competencias.map(function (competencia, posicao) {
+        // Uma caixa de seleção por competência, cada uma com a sua etiqueta ao lado.
+        var caixasCompetencias = competencias.map(function (competencia, posicao) {
             var escolhida = false;
             for (var c = 0; c < estado.competencias.length; c++) {
                 if (estado.competencias[c] === competencia.nome) {
                     escolhida = true;
                 }
             }
-            return h("button", {
-                key: competencia.nome,
-                type: "button",
-                id: "competence-option-" + posicao,
-                className: escolhida ? "chip active" : "chip",
-                "aria-pressed": escolhida ? "true" : "false",
-                onClick: function () {
-                    self.alternarCompetencia(competencia.nome);
-                }
-            }, competencia.nome);
+            return h("div", { key: competencia.nome, className: "form-check" },
+                h("input", {
+                    type: "checkbox",
+                    id: "competence-option-" + posicao,
+                    className: "form-checkbox",
+                    checked: escolhida,
+                    onChange: function () {
+                        self.alternarCompetencia(competencia.nome);
+                    }
+                }),
+                " ",
+                h("label", { htmlFor: "competence-option-" + posicao }, competencia.nome));
         });
 
         return h("form", { className: "share-form", onSubmit: this.enviar },
@@ -409,14 +459,14 @@ class ShareExperienceForm extends React.Component {
                     h("span", { className: "form-range-value", "aria-hidden": "true" }, estado.avaliacao + " / 5"))),
 
             // 5. Competences developed. O erro fica ligado ao grupo, que o leitor de ecrã lê com a legenda
-            // quando o foco entra num dos botões.
+            // quando o foco entra numa das caixas.
             h("fieldset", {
                 className: "form-field",
                 "aria-describedby": estado.erros.competencias !== undefined ? "erro-competencias" : undefined
             },
                 h("legend", { className: "form-label" },
                     "Competences developed ", h("span", { className: "form-required" }, "(required)")),
-                botoesCompetencias,
+                caixasCompetencias,
                 this.erro("competencias")),
 
             // 6. Your experience. A dica com os limites fica ligada ao campo, e o leitor de ecrã lê-a com ele.
@@ -435,16 +485,17 @@ class ShareExperienceForm extends React.Component {
                     h("p", { className: "form-counter" }, estado.texto.length + " / " + MAXIMO_TEXTO)),
                 this.erro("texto")),
 
-            // 7. Consent
+            // 7. Consent: uma caixa de seleção, com a etiqueta ao lado.
             h("div", { className: "form-field" },
-                this.etiqueta("Can we show your testimonial on this site?", "field-consent"),
-                h("select", this.marcarErro({
-                    id: "field-consent", name: "consentimento", className: "form-select",
-                    value: estado.consentimento, onChange: this.alterar
-                }, "consentimento", ""),
-                    h("option", { value: "" }, "Choose an answer"),
-                    h("option", { value: "yes" }, "Yes, I agree that my testimonial may be shown on this site."),
-                    h("option", { value: "no" }, "No")),
+                h("div", { className: "form-check" },
+                    h("input", this.marcarErro({
+                        type: "checkbox", id: "field-consent", name: "consentimento", className: "form-checkbox",
+                        checked: estado.consentimento === "yes", onChange: this.alterarConsentimento
+                    }, "consentimento", "")),
+                    " ",
+                    h("label", { htmlFor: "field-consent" },
+                        "I agree that my testimonial may be shown on this site. ",
+                        h("span", { className: "form-required" }, "(required)"))),
                 this.erro("consentimento")),
 
             h("button", { type: "submit", className: "form-submit" }, "Send testimonial"),

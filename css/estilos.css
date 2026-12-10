@@ -79,23 +79,9 @@ textarea {
 
 /* Foco: fica o contorno do próprio navegador, que se vê sempre. Nenhuma secção o tira nem o muda. */
 
-/* "Skip to content": fora do ecrã até receber o foco. */
-.skip-link {
-    position: absolute;
-    top: 8px;
-    left: -10000px;
-    padding: 12px 18px;
-    background-color: #0a0a0a;
-    color: #ffffff;
-    font-weight: 600;
-}
-
-.skip-link:focus {
-    left: 16px;
-}
-
 /* Etiquetas em pílula (categorias e competências), usadas nos cartões e no detalhe. Cada uma é um
-   <li> de uma lista com display: flex e flex-wrap, por isso fica só com a largura do texto. */
+   <li> de uma lista com display: flex e flex-wrap, por isso fica só com a largura do texto.
+   O border-radius é metade da altura, para os lados ficarem redondos. */
 .activity-type {
     display: flex;
     align-items: center;
@@ -103,19 +89,13 @@ textarea {
     margin: 0 6px 6px 0;
     padding: 0 9px;
     border: 1px solid #d8d8d8;
+    border-radius: 13px;
     color: #555555;
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 0.8px;
     line-height: 1;
     text-transform: uppercase;
-}
-
-/* "Reduzir movimento": sem deslocamento suave. */
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
 }
 
 @media screen and (max-width: 900px) {
@@ -502,7 +482,7 @@ main {
     margin-right: 48px;
 }
 
-.section-intro h2 {
+.section-intro-title > h2 {
     font-size: 68px;
     font-weight: 500;
     line-height: 0.95;
@@ -545,6 +525,7 @@ main {
     padding: 0 18px;
     background-color: #ffffff;
     border: 1px solid #d8d8d8;
+    border-radius: 22px;
     font-size: 13px;
 }
 
@@ -579,6 +560,7 @@ main {
     padding: 0 18px;
     background-color: #ffffff;
     border: 1px solid #d8d8d8;
+    border-radius: 22px;
     font-size: 12px;
     font-weight: 600;
 }
@@ -587,6 +569,9 @@ main {
     background-color: #ededed;
     border-color: #0a0a0a;
 }
+
+/* Pílulas: o border-radius é metade da altura (44 px nos botões, 26 px nas competências).
+   Imagens dos cartões com cantos de 8 px. */
 
 /* Cartões em linhas: 4 por linha, 3 até 1200 px, 2 até 900 px e 1 até 600 px. */
 .activity-grid {
@@ -605,6 +590,7 @@ main {
 .activity-image {
     display: block;
     width: 100%;
+    border-radius: 8px;
     background-color: #ededed;
 }
 
@@ -612,7 +598,7 @@ main {
     padding-top: 12px;
 }
 
-.activity-info h3 {
+.activity-info > h3 {
     margin-bottom: 7px;
     font-size: 23px;
     font-weight: 500;
@@ -620,13 +606,13 @@ main {
     letter-spacing: -0.8px;
 }
 
-.activity-info h3 a {
+.activity-info > h3 > a {
     color: #0a0a0a;
     text-decoration: none;
 }
 
-.activity-info h3 a:hover,
-.activity-card:hover h3 a {
+.activity-info > h3 > a:hover,
+.activity-card:hover > .activity-info > h3 > a {
     text-decoration: underline;
 }
 
@@ -661,6 +647,7 @@ main {
     margin: 0 6px 6px 0;
     padding: 0 9px;
     border: 1px solid #d8d8d8;
+    border-radius: 13px;
     color: #555555;
     font-size: 11px;
     font-weight: 500;
@@ -677,17 +664,18 @@ main {
     text-transform: uppercase;
 }
 
-.empty-state h3 {
+.empty-state > h3 {
     margin: 8px 0 20px;
     font-size: 34px;
     font-weight: 400;
 }
 
-.empty-state button {
+.empty-state > button {
     height: 44px;
     padding: 0 18px;
     background-color: #ffffff;
     border: 1px solid #0a0a0a;
+    border-radius: 22px;
 }
 
 @media screen and (max-width: 1200px) {
@@ -720,7 +708,7 @@ main {
         padding-top: 64px;
     }
 
-    .section-intro h2 {
+    .section-intro-title > h2 {
         font-size: 44px;
         letter-spacing: -2.4px;
     }
