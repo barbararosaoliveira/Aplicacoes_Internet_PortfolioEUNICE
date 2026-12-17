@@ -5,6 +5,8 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>EUNICE Playlist — EUNICE Portfolio</title>
         <meta name="description" content="For European Music Day, each partner university chose songs for a shared EUNICE playlist, showcasing Europe's cultural and linguistic diversity and inviting everyone to discover new artists.">
+        <meta name="author" content="Ana Pereira, Bárbara Oliveira, Beatriz Oliveira and Raquel Almeida">
+        <meta name="keywords" content="EUNICE, EUNICE Playlist, 2026, European Music Day, Culture and Arts, online">
         <link rel="icon" href="../img/favicon.png" type="image/png">
         <link rel="stylesheet" href="../css/estilos.css">
     </head>
@@ -58,7 +60,7 @@
                         <h1 class="activity-detail-title">EUNICE Playlist</h1>
 
                         <p class="activity-coordinated">
-                            Online (all EUNICE universities)
+                            Coordinated by all EUNICE universities
                         </p>
 
                         <div class="activity-meta-line">
@@ -79,10 +81,10 @@
 
                         <div id="activity-long-text" class="activity-long-description"></div>
 
-                        <button type="button" id="btn-toggle-description" class="btn-show-more" aria-expanded="false" aria-controls="activity-long-text" hidden>Show more &darr;</button>
+                        <button type="button" id="btn-toggle-description" class="btn-show-more" aria-expanded="false" aria-controls="activity-long-text" style="display: none">Show more &darr;</button>
 
                         <div class="activity-share-box">
-                            <a href="../share-your-experience.html" class="btn-share-experience" data-activity-id="19">
+                            <a href="../share-your-experience.html" id="share-link" class="btn-share-experience">
                                 Share your experience
                             </a>
                         </div>
@@ -93,26 +95,26 @@
                     <h2 id="gallery-heading" class="activity-gallery-title">Photographs</h2>
                     <div class="activity-gallery-columns">
                         <div class="gallery-column">
-                            <a href="../img/activities/eunice-playlist.jpg" class="gallery-item" target="_blank" rel="noopener">
+                            <a href="../img/activities/eunice-playlist.jpg" id="gallery-link-1" class="gallery-item" target="_blank" rel="noopener">
                                 <img src="../img/activities/eunice-playlist-thumb.jpg" alt="EUNICE Playlist main visual">
                             </a>
-                            <a href="../img/gallery/culture-and-arts-3.jpg" class="gallery-item" target="_blank" rel="noopener">
+                            <a href="../img/gallery/culture-and-arts-3.jpg" id="gallery-link-2" class="gallery-item" target="_blank" rel="noopener">
                                 <img src="../img/gallery/culture-and-arts-3-thumb.jpg" alt="Culture and arts photograph 3">
                             </a>
                         </div>
                         <div class="gallery-column">
-                            <a href="../img/gallery/culture-and-arts-1.jpg" class="gallery-item" target="_blank" rel="noopener">
+                            <a href="../img/gallery/culture-and-arts-1.jpg" id="gallery-link-3" class="gallery-item" target="_blank" rel="noopener">
                                 <img src="../img/gallery/culture-and-arts-1-thumb.jpg" alt="Culture and arts photograph 1">
                             </a>
-                            <a href="../img/gallery/culture-and-arts-4.jpg" class="gallery-item" target="_blank" rel="noopener">
+                            <a href="../img/gallery/culture-and-arts-4.jpg" id="gallery-link-4" class="gallery-item" target="_blank" rel="noopener">
                                 <img src="../img/gallery/culture-and-arts-4-thumb.jpg" alt="Culture and arts photograph 4">
                             </a>
                         </div>
                         <div class="gallery-column">
-                            <a href="../img/gallery/culture-and-arts-2.jpg" class="gallery-item" target="_blank" rel="noopener">
+                            <a href="../img/gallery/culture-and-arts-2.jpg" id="gallery-link-5" class="gallery-item" target="_blank" rel="noopener">
                                 <img src="../img/gallery/culture-and-arts-2-thumb.jpg" alt="Culture and arts photograph 2">
                             </a>
-                            <a href="../img/gallery/culture-and-arts-5.jpg" class="gallery-item" target="_blank" rel="noopener">
+                            <a href="../img/gallery/culture-and-arts-5.jpg" id="gallery-link-6" class="gallery-item" target="_blank" rel="noopener">
                                 <img src="../img/gallery/culture-and-arts-5-thumb.jpg" alt="Culture and arts photograph 5">
                             </a>
                         </div>
@@ -149,6 +151,7 @@
         </footer>
 
         <script>var raizDoSite = "../";</script>
+        <script>var idDaAtividade = 19;</script>
         <script src="../js/dados.js"></script>
         <script src="../js/pesquisa.js"></script>
         <script src="../js/detalhe.js"></script>
