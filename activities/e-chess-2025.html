@@ -5,6 +5,8 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>E-Chess Tournament 2025 — EUNICE Portfolio</title>
         <meta name="description" content="E-Chess Tournament 2025 gathered over 70 students, PhD candidates and staff from EUNICE universities in an online competition. Celebrating the European Month, it promoted strategic thinking, sportsmanship, intercultural exchange and European cooperation.">
+        <meta name="author" content="Ana Pereira, Bárbara Oliveira, Beatriz Oliveira and Raquel Almeida">
+        <meta name="keywords" content="EUNICE, E-Chess Tournament 2025, PUT, Poznań, Poland, chess, Lichess, online, Sports and Health">
         <link rel="icon" href="../img/favicon.png" type="image/png">
         <link rel="stylesheet" href="../css/estilos.css">
     </head>
@@ -82,10 +84,10 @@
                             </p>
                         </div>
 
-                        <button type="button" id="btn-toggle-description" class="btn-show-more" aria-expanded="false" aria-controls="activity-long-text" hidden>Show more &darr;</button>
+                        <button type="button" id="btn-toggle-description" class="btn-show-more" aria-expanded="false" aria-controls="activity-long-text" style="display: none">Show more &darr;</button>
 
                         <div class="activity-share-box">
-                            <a href="../share-your-experience.html" class="btn-share-experience" data-activity-id="6">
+                            <a href="../share-your-experience.html" id="share-link" class="btn-share-experience">
                                 Share your experience
                             </a>
                         </div>
@@ -96,26 +98,26 @@
                     <h2 id="gallery-heading" class="activity-gallery-title">Photographs</h2>
                     <div class="activity-gallery-columns">
                         <div class="gallery-column">
-                            <a href="../img/activities/e-chess-2025.jpg" class="gallery-item" target="_blank" rel="noopener">
+                            <a href="../img/activities/e-chess-2025.jpg" id="gallery-link-1" class="gallery-item" target="_blank" rel="noopener">
                                 <img src="../img/activities/e-chess-2025-thumb.jpg" alt="E-Chess Tournament 2025 main visual">
                             </a>
-                            <a href="../img/gallery/sports-and-health-3.jpg" class="gallery-item" target="_blank" rel="noopener">
+                            <a href="../img/gallery/sports-and-health-3.jpg" id="gallery-link-2" class="gallery-item" target="_blank" rel="noopener">
                                 <img src="../img/gallery/sports-and-health-3-thumb.jpg" alt="Sports and health activity photograph 3">
                             </a>
                         </div>
                         <div class="gallery-column">
-                            <a href="../img/gallery/sports-and-health-1.jpg" class="gallery-item" target="_blank" rel="noopener">
+                            <a href="../img/gallery/sports-and-health-1.jpg" id="gallery-link-3" class="gallery-item" target="_blank" rel="noopener">
                                 <img src="../img/gallery/sports-and-health-1-thumb.jpg" alt="Sports and health activity photograph 1">
                             </a>
-                            <a href="../img/gallery/sports-and-health-4.jpg" class="gallery-item" target="_blank" rel="noopener">
+                            <a href="../img/gallery/sports-and-health-4.jpg" id="gallery-link-4" class="gallery-item" target="_blank" rel="noopener">
                                 <img src="../img/gallery/sports-and-health-4-thumb.jpg" alt="Sports and health activity photograph 4">
                             </a>
                         </div>
                         <div class="gallery-column">
-                            <a href="../img/gallery/sports-and-health-2.jpg" class="gallery-item" target="_blank" rel="noopener">
+                            <a href="../img/gallery/sports-and-health-2.jpg" id="gallery-link-5" class="gallery-item" target="_blank" rel="noopener">
                                 <img src="../img/gallery/sports-and-health-2-thumb.jpg" alt="Sports and health activity photograph 2">
                             </a>
-                            <a href="../img/gallery/sports-and-health-5.jpg" class="gallery-item" target="_blank" rel="noopener">
+                            <a href="../img/gallery/sports-and-health-5.jpg" id="gallery-link-6" class="gallery-item" target="_blank" rel="noopener">
                                 <img src="../img/gallery/sports-and-health-5-thumb.jpg" alt="Sports and health activity photograph 5">
                             </a>
                         </div>
@@ -136,7 +138,6 @@
             </div>
         </main>
 
-        <!-- ===== Rodapé (Beatriz) ===== -->
         <footer class="site-footer">
             <div class="footer-layout">
                 <ul class="footer-socials" aria-label="Social media">
@@ -153,6 +154,7 @@
         </footer>
 
         <script>var raizDoSite = "../";</script>
+        <script>var idDaAtividade = 6;</script>
         <script src="../js/dados.js"></script>
         <script src="../js/pesquisa.js"></script>
         <script src="../js/detalhe.js"></script>
