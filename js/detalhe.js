@@ -2,13 +2,10 @@
     "use strict";
 
     // 1. Guarda o ID da atividade no sessionStorage ao clicar em "Share your experience"
-    var btnShare = document.querySelector(".btn-share-experience");
-    if (btnShare) {
+    var btnShare = document.getElementById("share-link");
+    if (btnShare && typeof idDaAtividade !== "undefined") {
         btnShare.addEventListener("click", function () {
-            var activityId = this.getAttribute("data-activity-id");
-            if (activityId) {
-                sessionStorage.setItem("eunice-portfolio-activity", activityId);
-            }
+            sessionStorage.setItem("eunice-portfolio-activity", idDaAtividade);
         });
     }
 
@@ -16,23 +13,23 @@
     var longText = document.getElementById("activity-long-text");
     var btnToggle = document.getElementById("btn-toggle-description");
 
-    if (longText && btnToggle && longText.textContent.trim() !== "") {
+    if (longText && btnToggle && longText.innerHTML !== "") {
         // Estado inicial com JS ativo: esconde o texto longo e mostra o botão
-        longText.hidden = true;
-        btnToggle.hidden = false;
+        longText.style.display = "none";
+        btnToggle.style.display = "inline-block";
         btnToggle.setAttribute("aria-expanded", "false");
 
         btnToggle.addEventListener("click", function () {
             var isExpanded = btnToggle.getAttribute("aria-expanded") === "true";
 
             if (isExpanded) {
-                longText.hidden = true;
+                longText.style.display = "none";
                 btnToggle.setAttribute("aria-expanded", "false");
-                btnToggle.textContent = "Show more \u2193";
+                btnToggle.innerHTML = "Show more &darr;";
             } else {
-                longText.hidden = false;
+                longText.style.display = "block";
                 btnToggle.setAttribute("aria-expanded", "true");
-                btnToggle.textContent = "Show less \u2191";
+                btnToggle.innerHTML = "Show less &uarr;";
             }
         });
     }
