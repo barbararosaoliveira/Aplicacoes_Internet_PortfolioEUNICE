@@ -391,8 +391,8 @@ main {
     background-color: #ffffff;
 }
 
-/* O texto fica por cima da camada do rasto (z-index), para o botão continuar a funcionar. Só por trás dele
-   é que o rasto não aparece. */
+/* O texto fica por cima da camada do rasto (z-index), para o botão continuar a funcionar. O rato por cima do
+   texto não desenha rasto, mas as manchas desenhadas ao lado podem passar por trás dele. */
 .hero-content {
     position: relative;
     z-index: 1;
@@ -457,76 +457,103 @@ main {
     background-color: #222222;
 }
 
-/* Rasto colorido do cursor. A camada cobre o hero todo e tem 84 células redondas, 12 por linha e 7 linhas.
-   As medidas são em %, por isso as células nunca passam para fora do hero.
-   Cada célula tem a sua cor (trail-1 a trail-8), mas a animação "apagar" deixa-a transparente. Com o rato
-   por cima, a animação sai e a cor aparece. Quando o rato sai, a animação recomeça e a cor apaga-se em
-   1,5 s, sempre à mesma velocidade, e o caminho do rato fica marcado com as manchas a apagarem-se. */
+/* Rasto colorido do cursor. A camada cobre o hero e está dividida em 288 células (24 por linha e 12 linhas,
+   com medidas em %). O padding de 55 px (metade de uma mancha) não deixa as manchas sair do hero.
+   A camada tem z-index: 0, para as manchas, que têm z-index negativo, ficarem por cima do fundo do hero. */
 .hero-trail {
     display: flex;
     flex-wrap: wrap;
     position: absolute;
     top: 0;
     left: 0;
+    z-index: 0;
     width: 100%;
     height: 100%;
-    animation: esconder-rasto 1.5s;
+    padding: 55px;
+    animation: esconder-rasto 2s;
 }
 
+/* As células não se veem: só servem para saber onde está o rato (:hover). */
 .hero-trail > span {
-    width: 8.333%;
-    height: 14.285%;
-    border-radius: 50%;
-    animation: apagar 1.5s forwards;
+    position: relative;
+    width: 4.1666%;
+    height: 8.3333%;
 }
 
-.hero-trail > span:hover {
+/* A mancha de cada célula: redonda, com 110 px, centrada na célula e maior do que ela, por isso as manchas
+   de células vizinhas sobrepõem-se e formam um caminho contínuo. Fica por baixo das células (z-index
+   negativo), e assim o rato está sempre por cima de uma célula, e nunca de uma mancha.
+   É translúcida (opacity), como no original, e onde as manchas se sobrepõem as cores misturam-se.
+   A animação "apagar" deixa-a invisível. */
+.hero-trail > span > span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: -300;
+    width: 110px;
+    height: 110px;
+    margin: -55px 0 0 -55px;
+    border-radius: 50%;
+    opacity: 0.4;
+    animation: apagar 2s forwards;
+}
+
+/* Com o rato na célula, a animação sai e a mancha mostra a sua cor, por cima de todas as outras. Quando o
+   rato sai, a animação recomeça e a mancha apaga-se em 2 s, sempre à mesma velocidade. */
+.hero-trail > span:hover > span {
+    z-index: -1;
     animation: none;
 }
 
-/* As 8 cores do original (escuro, azul, verde, lima, amarelo, laranja, vermelho e roxo), já misturadas com o
-   branco para ficarem claras como no original. */
-.trail-1 {
-    background-color: #b1b1b1;
+/* As 8 cores do original, pela ordem escuro, azul, verde, lima, amarelo, laranja, vermelho e roxo. No HTML,
+   ficam em faixas diagonais, para o caminho do rato passar pelas cores todas. */
+.trail-1 > span {
+    background-color: #333333;
 }
 
-.trail-2 {
-    background-color: #bbe0e7;
+.trail-2 > span {
+    background-color: #2a9db5;
 }
 
-.trail-3 {
-    background-color: #c6e3c6;
+.trail-3 > span {
+    background-color: #4ca64c;
 }
 
-.trail-4 {
-    background-color: #dfebbc;
+.trail-4 > span {
+    background-color: #9bbf2e;
 }
 
-.trail-5 {
-    background-color: #fbe8af;
+.trail-5 > span {
+    background-color: #f2b705;
 }
 
-.trail-6 {
-    background-color: #fad6b6;
+.trail-6 > span {
+    background-color: #f07f1a;
 }
 
-.trail-7 {
-    background-color: #f7c3bc;
+.trail-7 > span {
+    background-color: #e5432d;
 }
 
-.trail-8 {
-    background-color: #d5c2de;
+.trail-8 > span {
+    background-color: #7b3f98;
 }
 
-/* Sem o "from", a animação começa na cor da própria célula e acaba transparente. */
+/* A opacity da mancha desce de 0.4 (sem o "from", começa na que a mancha tem) a 0. Ao mesmo tempo, o z-index
+   vai descendo, e assim as manchas mais recentes ficam sempre por cima das mais antigas. */
 @keyframes apagar {
+    from {
+        z-index: -2;
+    }
+
     to {
-        background-color: transparent;
+        z-index: -200;
+        opacity: 0;
     }
 }
 
-/* Ao abrir a página, todas as células fazem a animação "apagar" ao mesmo tempo. Para não se verem as cores
-   todas, a camada fica fora do ecrã, à esquerda, durante esse tempo (os mesmos 1,5 s). */
+/* Ao abrir a página, todas as manchas fazem a animação "apagar" ao mesmo tempo. Para não se verem as cores
+   todas, a camada fica fora do ecrã, à esquerda, durante esse tempo (os mesmos 2 s). */
 @keyframes esconder-rasto {
     from {
         left: -100%;
