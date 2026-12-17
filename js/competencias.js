@@ -1,15 +1,15 @@
-/* Guarda a competência escolhida no sessionStorage para ativar o filtro na página inicial */
+/* Guarda a competência escolhida no sessionStorage para ativar o filtro na página inicial.
+   As ligações têm os ids competence-link-0 a competence-link-7, pela ordem das competências do js/dados.js. */
 (function () {
     "use strict";
 
-    var links = document.querySelectorAll(".competence-link");
-
-    for (var i = 0; i < links.length; i++) {
-        links[i].addEventListener("click", function () {
-            var competencia = this.textContent.trim();
-            if (competencia) {
-                sessionStorage.setItem("eunice-portfolio-competence", competencia);
-            }
+    function ligarLigacao(posicao) {
+        document.getElementById("competence-link-" + posicao).addEventListener("click", function () {
+            sessionStorage.setItem("eunice-portfolio-competence", competencias[posicao].nome);
         });
+    }
+
+    for (var i = 0; i < competencias.length; i++) {
+        ligarLigacao(i);
     }
 })();

@@ -1,15 +1,6 @@
 (function () {
-    // Fica desligado se "Reduzir movimento" estiver ativo no sistema
-    var reduzirMovimento = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduzirMovimento) {
-        return;
-    }
-
-    if (typeof atividades === "undefined") {
-        return;
-    }
-
-    var prefixo = typeof raizDoSite === "string" ? raizDoSite : "";
+    // Só corre enquanto o rato ou o foco estão no cartão, por isso não precisa de botão de pausa.
+    var prefixo = raizDoSite;
     var INTERVALO_MS = 2000;
 
     function obterAtividadePorId(id) {
@@ -22,16 +13,10 @@
     }
 
     function iniciarSlideshowCartao(cartao, atividade) {
-        var imagem = cartao.querySelector("img");
+        var imagem = document.getElementById("activity-image-" + atividade.id);
         if (!imagem || !atividade.slideshow || atividade.slideshow.length < 2) {
             return;
         }
-
-        // Evita ligar duas vezes ao mesmo cartão
-        if (cartao.dataset.slideshowAtivo === "true") {
-            return;
-        }
-        cartao.dataset.slideshowAtivo = "true";
 
         var temporizador = null;
         var indiceAtual = 0;
@@ -81,6 +66,7 @@
         });
     }
 
+    // Os 26 cartões estão escritos no HTML e os filtros só os escondem, por isso ligam-se uma só vez.
     function ligarTodosOsCartoes() {
         for (var i = 0; i < atividades.length; i++) {
             var cartao = document.getElementById("activity-" + atividades[i].id);
@@ -91,13 +77,4 @@
     }
 
     ligarTodosOsCartoes();
-
-    // Caso a secção de atividades gere ou filtre cartões dinamicamente mais tarde
-    var seccaoAtividades = document.getElementById("activities");
-    if (seccaoAtividades && typeof MutationObserver !== "undefined") {
-        var observador = new MutationObserver(function () {
-            ligarTodosOsCartoes();
-        });
-        observador.observe(seccaoAtividades, { childList: true, subtree: true });
-    }
 })();

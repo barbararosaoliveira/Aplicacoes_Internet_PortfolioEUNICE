@@ -11,11 +11,24 @@
         return;
     }
 
-    var prefixo = typeof raizDoSite === "string" ? raizDoSite : "";
+    // Todas as páginas definem o raizDoSite e carregam o js/dados.js antes deste ficheiro.
+    var prefixo = raizDoSite;
     var MENSAGEM_INICIAL = "Search activities, dates, formats, locations, categories or competencies.";
 
     // Mostra o botão da lupa (estava com display: none no HTML para quem não tem JS)
     botaoLupa.style.display = "flex";
+
+    // Tira os espaços (e as mudanças de linha) do princípio e do fim de um texto, com uma expressão regular:
+    // ^\s+ são os espaços do princípio e \s+$ os do fim. Ex.: "  Ana  " passa a "Ana".
+    function semEspacosNasPontas(texto) {
+        return texto.replace(/^\s+|\s+$/g, "");
+    }
+
+    // Prepara um texto para entrar no innerHTML: o "&" e o "<" passam a "&amp;" e "&lt;", para o que a
+    // pessoa escreveu aparecer tal e qual e nunca ser lido como HTML.
+    function paraHtml(texto) {
+        return texto.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    }
 
     // Normaliza texto (minúsculas e sem acentos, para "Poznan" encontrar "Poznań" e vice-versa)
     function normalizar(texto) {
@@ -64,11 +77,11 @@
         }
     });
 
-    // Impede recarregar a página ao carregar no Enter dentro do formulário
+    // Impede recarregar a página ao carregar no Enter dentro do formulário e leva o foco ao primeiro resultado
     if (formulario) {
         formulario.addEventListener("submit", function (evento) {
             evento.preventDefault();
-            var primeiraLigacao = listaResultados.querySelector("a");
+            var primeiraLigacao = document.getElementById("search-result-0");
             if (primeiraLigacao) {
                 primeiraLigacao.focus();
             }
@@ -79,53 +92,47 @@
     function construirIndice() {
         var indice = [];
 
-        if (typeof atividades !== "undefined") {
-            for (var i = 0; i < atividades.length; i++) {
-                var a = atividades[i];
-                var textoAtividade = [
-                    a.titulo,
-                    a.data,
-                    a.local,
-                    a.formato,
-                    a.descricao,
-                    a.categorias.join(" "),
-                    a.competencias.join(" ")
-                ].join(" ");
+        for (var i = 0; i < atividades.length; i++) {
+            var a = atividades[i];
+            var textoAtividade = [
+                a.titulo,
+                a.data,
+                a.local,
+                a.formato,
+                a.descricao,
+                a.categorias.join(" "),
+                a.competencias.join(" ")
+            ].join(" ");
 
-                indice.push({
-                    tipo: "Activity",
-                    titulo: a.titulo,
-                    detalhe: a.data + " · " + a.formato + " · " + a.local,
-                    url: prefixo + a.pagina,
-                    busca: normalizar(textoAtividade)
-                });
-            }
+            indice.push({
+                tipo: "Activity",
+                titulo: a.titulo,
+                detalhe: a.data + " · " + a.formato + " · " + a.local,
+                url: prefixo + a.pagina,
+                busca: normalizar(textoAtividade)
+            });
         }
 
-        if (typeof competencias !== "undefined") {
-            for (var c = 0; c < competencias.length; c++) {
-                var comp = competencias[c];
-                indice.push({
-                    tipo: "Competence",
-                    titulo: comp.nome,
-                    detalhe: comp.descricao,
-                    url: prefixo + comp.pagina,
-                    busca: normalizar(comp.nome + " " + comp.descricao)
-                });
-            }
+        for (var c = 0; c < competencias.length; c++) {
+            var comp = competencias[c];
+            indice.push({
+                tipo: "Competence",
+                titulo: comp.nome,
+                detalhe: comp.descricao,
+                url: prefixo + comp.pagina,
+                busca: normalizar(comp.nome + " " + comp.descricao)
+            });
         }
 
-        if (typeof paginas !== "undefined") {
-            for (var p = 0; p < paginas.length; p++) {
-                var pag = paginas[p];
-                indice.push({
-                    tipo: "Page",
-                    titulo: pag.titulo,
-                    detalhe: pag.detalhe,
-                    url: prefixo + pag.pagina,
-                    busca: normalizar(pag.titulo + " " + pag.detalhe + " " + pag.palavras)
-                });
-            }
+        for (var p = 0; p < paginas.length; p++) {
+            var pag = paginas[p];
+            indice.push({
+                tipo: "Page",
+                titulo: pag.titulo,
+                detalhe: pag.detalhe,
+                url: prefixo + pag.pagina,
+                busca: normalizar(pag.titulo + " " + pag.detalhe + " " + pag.palavras)
+            });
         }
 
         return indice;
@@ -147,40 +154,42 @@
         listaResultados.innerHTML = "";
 
         if (consultaOriginal === "") {
-            mensagem.textContent = MENSAGEM_INICIAL;
+            mensagem.innerHTML = MENSAGEM_INICIAL;
             return;
         }
 
         if (resultados.length === 0) {
-            mensagem.textContent = 'No results found for "' + consultaOriginal + '".';
+            mensagem.innerHTML = 'No results found for "' + paraHtml(consultaOriginal) + '".';
             return;
         }
 
-        mensagem.textContent =
+        mensagem.innerHTML =
             resultados.length +
             (resultados.length === 1 ? " result" : " results") +
-            ' for "' + consultaOriginal + '":';
+            ' for "' + paraHtml(consultaOriginal) + '":';
 
         for (var i = 0; i < resultados.length; i++) {
             var res = resultados[i];
             var li = document.createElement("li");
             li.className = "global-search-item";
 
+            // Cada ligação tem o id search-result-0, search-result-1, ..., para o Enter levar o foco à primeira
             var link = document.createElement("a");
             link.className = "global-search-link";
+            link.id = "search-result-" + i;
             link.href = res.url;
 
             var badge = document.createElement("span");
             badge.className = "global-search-type";
-            badge.textContent = res.tipo;
+            badge.innerHTML = paraHtml(res.tipo);
 
             var titulo = document.createElement("span");
             titulo.className = "global-search-title";
-            titulo.textContent = res.titulo;
+            titulo.innerHTML = paraHtml(res.titulo);
 
             var detalhe = document.createElement("span");
             detalhe.className = "global-search-detail";
-            detalhe.textContent = res.detalhe;
+            detalhe.innerHTML = paraHtml(res.detalhe);
 
             link.appendChild(badge);
             link.appendChild(titulo);
@@ -191,7 +200,7 @@
     }
 
     campo.addEventListener("input", function () {
-        var textoOriginal = campo.value.trim();
+        var textoOriginal = semEspacosNasPontas(campo.value);
         var textoLimpo = normalizar(textoOriginal);
 
         if (textoLimpo === "") {
