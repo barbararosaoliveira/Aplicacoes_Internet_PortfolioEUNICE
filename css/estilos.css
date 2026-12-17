@@ -381,55 +381,75 @@ main {
 
 
 /* ===== Hero (Ana) ===== */
+
+/* O hero ocupa quase toda a altura do ecrã, como no original. O padding de cima e de baixo é em vh, por isso
+   cresce com o ecrã, mas o hero nunca fica mais baixo do que o texto. O position: relative serve de
+   referência à camada do rasto. A linha de baixo é o contorno de cima da secção das atividades. */
 .home-hero {
-    padding: 80px 0 64px;
-    border-bottom: 1px solid #d8d8d8;
+    position: relative;
+    padding: 18vh 0;
     background-color: #ffffff;
 }
 
+/* O texto fica por cima da camada do rasto (z-index), para o botão continuar a funcionar. Só por trás dele
+   é que o rasto não aparece. */
 .hero-content {
-    max-width: 760px;
+    position: relative;
+    z-index: 1;
+    max-width: 620px;
 }
 
-.hero-eyebrow {
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: #555555;
-    margin-bottom: 12px;
-}
-
+/* "EUNICE" e "Portfolio" em duas linhas. */
 .hero-title {
-    font-size: 64px;
+    font-size: 116px;
     font-weight: 700;
-    line-height: 1.05;
-    letter-spacing: -1.5px;
+    line-height: 0.82;
+    letter-spacing: -3.5px;
     color: #0a0a0a;
-    margin-bottom: 12px;
+}
+
+.hero-title-line {
+    display: block;
+}
+
+/* No original, "European University" tem o gradiente do logótipo. Aqui fica numa só cor, o azul do
+   logótipo. */
+.hero-subtitle {
+    margin: 24px 0 0 3px;
+    color: #0072bc;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 6px;
+    text-transform: uppercase;
 }
 
 .hero-period {
-    font-size: 20px;
-    font-weight: 600;
-    color: #2a9db5;
-    margin-bottom: 24px;
+    margin: 12px 0 0 3px;
+    color: #555555;
+    font-size: 17px;
 }
 
 .hero-description {
-    font-size: 18px;
-    line-height: 1.6;
+    margin: 24px 0 0 3px;
     color: #555555;
-    margin-bottom: 32px;
+    font-size: 18px;
+    line-height: 1.65;
+    letter-spacing: -0.2px;
 }
 
+/* Botão "Activities": pílula preta com 56 px de altura (o border-radius é metade da altura). */
 .hero-button {
     display: inline-block;
-    padding: 14px 28px;
+    height: 56px;
+    margin-top: 30px;
+    padding: 0 26px;
+    border-radius: 28px;
     background-color: #0a0a0a;
     color: #ffffff;
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 56px;
     text-decoration: none;
 }
 
@@ -437,27 +457,120 @@ main {
     background-color: #222222;
 }
 
+/* Rasto colorido do cursor. A camada cobre o hero todo e tem 84 células redondas, 12 por linha e 7 linhas.
+   As medidas são em %, por isso as células nunca passam para fora do hero.
+   Cada célula tem a sua cor (trail-1 a trail-8), mas a animação "apagar" deixa-a transparente. Com o rato
+   por cima, a animação sai e a cor aparece. Quando o rato sai, a animação recomeça e a cor apaga-se em
+   1,5 s, sempre à mesma velocidade, e o caminho do rato fica marcado com as manchas a apagarem-se. */
+.hero-trail {
+    display: flex;
+    flex-wrap: wrap;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    animation: esconder-rasto 1.5s;
+}
+
+.hero-trail > span {
+    width: 8.333%;
+    height: 14.285%;
+    border-radius: 50%;
+    animation: apagar 1.5s forwards;
+}
+
+.hero-trail > span:hover {
+    animation: none;
+}
+
+/* As 8 cores do original (escuro, azul, verde, lima, amarelo, laranja, vermelho e roxo), já misturadas com o
+   branco para ficarem claras como no original. */
+.trail-1 {
+    background-color: #b1b1b1;
+}
+
+.trail-2 {
+    background-color: #bbe0e7;
+}
+
+.trail-3 {
+    background-color: #c6e3c6;
+}
+
+.trail-4 {
+    background-color: #dfebbc;
+}
+
+.trail-5 {
+    background-color: #fbe8af;
+}
+
+.trail-6 {
+    background-color: #fad6b6;
+}
+
+.trail-7 {
+    background-color: #f7c3bc;
+}
+
+.trail-8 {
+    background-color: #d5c2de;
+}
+
+/* Sem o "from", a animação começa na cor da própria célula e acaba transparente. */
+@keyframes apagar {
+    to {
+        background-color: transparent;
+    }
+}
+
+/* Ao abrir a página, todas as células fazem a animação "apagar" ao mesmo tempo. Para não se verem as cores
+   todas, a camada fica fora do ecrã, à esquerda, durante esse tempo (os mesmos 1,5 s). */
+@keyframes esconder-rasto {
+    from {
+        left: -100%;
+    }
+
+    to {
+        left: -100%;
+    }
+}
+
 @media screen and (max-width: 900px) {
     .home-hero {
-        padding: 56px 0 48px;
+        padding: 25vh 0;
     }
 
     .hero-title {
-        font-size: 48px;
+        font-size: 82px;
+        letter-spacing: -2.4px;
+    }
+
+    /* Nos tablets e nos telemóveis não há rato, por isso o rasto não aparece. */
+    .hero-trail {
+        display: none;
     }
 }
 
 @media screen and (max-width: 600px) {
     .home-hero {
-        padding: 40px 0 36px;
+        padding: 13vh 0;
     }
 
     .hero-title {
-        font-size: 36px;
-        letter-spacing: -0.5px;
+        font-size: 60px;
+        letter-spacing: -1.8px;
+    }
+
+    .hero-subtitle {
+        margin-top: 20px;
+        font-size: 15px;
+        letter-spacing: 3px;
     }
 
     .hero-description {
+        margin-top: 20px;
         font-size: 16px;
     }
 }

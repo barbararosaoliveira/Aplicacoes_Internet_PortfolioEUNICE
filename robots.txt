@@ -1,0 +1,5 @@
+# Os motores de busca podem ver todas as páginas do site.
+User-agent: *
+Allow: /
+
+Sitemap: https://barbararosaoliveira.github.io/Aplicacoes_Internet_PortfolioEUNICE/sitemap.xml

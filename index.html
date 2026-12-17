@@ -42,18 +42,27 @@
 
     <main id="main">
         <!-- ===== Hero (Ana) =====
-             27/11: "EUNICE Portfolio" (o único h1 da página), "European University", "2023-2026",
-             a introdução e o botão "Activities". -->
+             "EUNICE Portfolio" (o único h1 da página, em duas linhas), "European University", "2023-2026",
+             a introdução e o botão "Activities", com o rasto colorido do cursor por trás. -->
 
-        <section class="home-hero">
+        <section class="home-hero" aria-labelledby="home-title">
+            <!-- Rasto do cursor: 84 células redondas, 12 por linha e 7 linhas, com as 8 cores pela ordem do
+                 original (trail-1 a trail-8). É só decoração, por isso os leitores de ecrã não o leem. -->
+            <div class="hero-trail" aria-hidden="true">
+                <span class="trail-1"></span><span class="trail-2"></span><span class="trail-3"></span><span class="trail-4"></span><span class="trail-5"></span><span class="trail-6"></span><span class="trail-7"></span><span class="trail-8"></span><span class="trail-1"></span><span class="trail-2"></span><span class="trail-3"></span><span class="trail-4"></span>
+                <span class="trail-5"></span><span class="trail-6"></span><span class="trail-7"></span><span class="trail-8"></span><span class="trail-1"></span><span class="trail-2"></span><span class="trail-3"></span><span class="trail-4"></span><span class="trail-5"></span><span class="trail-6"></span><span class="trail-7"></span><span class="trail-8"></span>
+                <span class="trail-1"></span><span class="trail-2"></span><span class="trail-3"></span><span class="trail-4"></span><span class="trail-5"></span><span class="trail-6"></span><span class="trail-7"></span><span class="trail-8"></span><span class="trail-1"></span><span class="trail-2"></span><span class="trail-3"></span><span class="trail-4"></span>
+                <span class="trail-5"></span><span class="trail-6"></span><span class="trail-7"></span><span class="trail-8"></span><span class="trail-1"></span><span class="trail-2"></span><span class="trail-3"></span><span class="trail-4"></span><span class="trail-5"></span><span class="trail-6"></span><span class="trail-7"></span><span class="trail-8"></span>
+                <span class="trail-1"></span><span class="trail-2"></span><span class="trail-3"></span><span class="trail-4"></span><span class="trail-5"></span><span class="trail-6"></span><span class="trail-7"></span><span class="trail-8"></span><span class="trail-1"></span><span class="trail-2"></span><span class="trail-3"></span><span class="trail-4"></span>
+                <span class="trail-5"></span><span class="trail-6"></span><span class="trail-7"></span><span class="trail-8"></span><span class="trail-1"></span><span class="trail-2"></span><span class="trail-3"></span><span class="trail-4"></span><span class="trail-5"></span><span class="trail-6"></span><span class="trail-7"></span><span class="trail-8"></span>
+                <span class="trail-1"></span><span class="trail-2"></span><span class="trail-3"></span><span class="trail-4"></span><span class="trail-5"></span><span class="trail-6"></span><span class="trail-7"></span><span class="trail-8"></span><span class="trail-1"></span><span class="trail-2"></span><span class="trail-3"></span><span class="trail-4"></span>
+            </div>
             <div class="container hero-layout">
                 <div class="hero-content">
-                    <p class="hero-eyebrow">European University</p>
-                    <h1 class="hero-title">EUNICE Portfolio</h1>
-                    <p class="hero-period">2023–2026</p>
-                    <p class="hero-description">
-                        Explore and filter the activities of EUNICE students between 2023 and 2026, and the key competences they develop across our European University alliance.
-                    </p>
+                    <h1 class="hero-title" id="home-title"><span class="hero-title-line">EUNICE</span> <span class="hero-title-line">Portfolio</span></h1>
+                    <p class="hero-subtitle">European University</p>
+                    <p class="hero-period">2023-2026</p>
+                    <p class="hero-description">Explore a portfolio of the activities and experiences developed across EUNICE, and discover the key competences they bring to life. Move your cursor across the screen and let the colours appear.</p>
                     <a class="hero-button" href="#activities">Activities</a>
                 </div>
             </div>
