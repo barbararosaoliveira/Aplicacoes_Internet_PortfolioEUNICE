@@ -5,6 +5,8 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>E-Sports — EUNICE Portfolio</title>
         <meta name="description" content="Temporary description: more information about the E-sports activity, hosted by UPHF, will be added soon.">
+        <meta name="author" content="Ana Pereira, Bárbara Oliveira, Beatriz Oliveira and Raquel Almeida">
+        <meta name="keywords" content="EUNICE, E-Sports, 2026, Valenciennes, France, UPHF, Sports and Health">
         <link rel="icon" href="../img/favicon.png" type="image/png">
         <link rel="stylesheet" href="../css/estilos.css">
     </head>
@@ -58,7 +60,7 @@
                         <h1 class="activity-detail-title">E-Sports</h1>
 
                         <p class="activity-coordinated">
-                            Hosted in Valenciennes, France
+                            Coordinated by UPHF, Valenciennes, France
                         </p>
 
                         <div class="activity-meta-line">
@@ -79,10 +81,10 @@
 
                         <div id="activity-long-text" class="activity-long-description"></div>
 
-                        <button type="button" id="btn-toggle-description" class="btn-show-more" aria-expanded="false" aria-controls="activity-long-text" hidden>Show more &darr;</button>
+                        <button type="button" id="btn-toggle-description" class="btn-show-more" aria-expanded="false" aria-controls="activity-long-text" style="display: none">Show more &darr;</button>
 
                         <div class="activity-share-box">
-                            <a href="../share-your-experience.html" class="btn-share-experience" data-activity-id="24">
+                            <a href="../share-your-experience.html" id="share-link" class="btn-share-experience">
                                 Share your experience
                             </a>
                         </div>
@@ -93,26 +95,26 @@
                     <h2 id="gallery-heading" class="activity-gallery-title">Photographs</h2>
                     <div class="activity-gallery-columns">
                         <div class="gallery-column">
-                            <a href="../img/activities/e-sports-2026.jpg" class="gallery-item" target="_blank" rel="noopener">
+                            <a href="../img/activities/e-sports-2026.jpg" id="gallery-link-1" class="gallery-item" target="_blank" rel="noopener">
                                 <img src="../img/activities/e-sports-2026-thumb.jpg" alt="E-Sports 2026 main visual">
                             </a>
-                            <a href="../img/gallery/sports-and-health-3.jpg" class="gallery-item" target="_blank" rel="noopener">
+                            <a href="../img/gallery/sports-and-health-3.jpg" id="gallery-link-2" class="gallery-item" target="_blank" rel="noopener">
                                 <img src="../img/gallery/sports-and-health-3-thumb.jpg" alt="Sports and health photograph 3">
                             </a>
                         </div>
                         <div class="gallery-column">
-                            <a href="../img/gallery/sports-and-health-1.jpg" class="gallery-item" target="_blank" rel="noopener">
+                            <a href="../img/gallery/sports-and-health-1.jpg" id="gallery-link-3" class="gallery-item" target="_blank" rel="noopener">
                                 <img src="../img/gallery/sports-and-health-1-thumb.jpg" alt="Sports and health photograph 1">
                             </a>
-                            <a href="../img/gallery/sports-and-health-4.jpg" class="gallery-item" target="_blank" rel="noopener">
+                            <a href="../img/gallery/sports-and-health-4.jpg" id="gallery-link-4" class="gallery-item" target="_blank" rel="noopener">
                                 <img src="../img/gallery/sports-and-health-4-thumb.jpg" alt="Sports and health photograph 4">
                             </a>
                         </div>
                         <div class="gallery-column">
-                            <a href="../img/gallery/sports-and-health-2.jpg" class="gallery-item" target="_blank" rel="noopener">
+                            <a href="../img/gallery/sports-and-health-2.jpg" id="gallery-link-5" class="gallery-item" target="_blank" rel="noopener">
                                 <img src="../img/gallery/sports-and-health-2-thumb.jpg" alt="Sports and health photograph 2">
                             </a>
-                            <a href="../img/gallery/sports-and-health-5.jpg" class="gallery-item" target="_blank" rel="noopener">
+                            <a href="../img/gallery/sports-and-health-5.jpg" id="gallery-link-6" class="gallery-item" target="_blank" rel="noopener">
                                 <img src="../img/gallery/sports-and-health-5-thumb.jpg" alt="Sports and health photograph 5">
                             </a>
                         </div>
@@ -149,6 +151,7 @@
         </footer>
 
         <script>var raizDoSite = "../";</script>
+        <script>var idDaAtividade = 24;</script>
         <script src="../js/dados.js"></script>
         <script src="../js/pesquisa.js"></script>
         <script src="../js/detalhe.js"></script>
