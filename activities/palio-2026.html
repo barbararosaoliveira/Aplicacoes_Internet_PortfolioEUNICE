@@ -5,6 +5,8 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Palio 2026 — EUNICE Portfolio</title>
         <meta name="description" content="On the occasion of Palio d'Ateneo 2026, EUNICE brought students from across the alliance to Catania for three days of sport, cultural exchange and community-building, strengthening European friendships through shared experiences.">
+        <meta name="author" content="Ana Pereira, Bárbara Oliveira, Beatriz Oliveira and Raquel Almeida">
+        <meta name="keywords" content="EUNICE, Palio 2026, Palio d'Ateneo, Catania, Sicily, Italy, Sports and Health, Culture and Arts">
         <link rel="icon" href="../img/favicon.png" type="image/png">
         <link rel="stylesheet" href="../css/estilos.css">
     </head>
@@ -59,7 +61,7 @@
                         <h1 class="activity-detail-title">Palio 2026</h1>
 
                         <p class="activity-coordinated">
-                            Hosted in Catania, Sicily, Italy
+                            Coordinated by UNICT, Catania, Sicily, Italy
                         </p>
 
                         <div class="activity-meta-line">
@@ -78,12 +80,16 @@
                             On the occasion of Palio d'Ateneo 2026, EUNICE brought students from across the alliance to Catania for three days of sport, cultural exchange and community-building, strengthening European friendships through shared experiences.
                         </p>
 
-                        <div id="activity-long-text" class="activity-long-description"></div>
+                        <div id="activity-long-text" class="activity-long-description">
+                            <p>
+                                The 21st Palio d'Ateneo ran from 13 to 15 May 2026, and its third Palio EUNICE brought together pairs of students from six universities. They competed in mixed events such as a 1,200-metre race, table football and limbo, and Portugal took the title.
+                            </p>
+                        </div>
 
-                        <button type="button" id="btn-toggle-description" class="btn-show-more" aria-expanded="false" aria-controls="activity-long-text" hidden>Show more &darr;</button>
+                        <button type="button" id="btn-toggle-description" class="btn-show-more" aria-expanded="false" aria-controls="activity-long-text" style="display: none">Show more &darr;</button>
 
                         <div class="activity-share-box">
-                            <a href="../share-your-experience.html" class="btn-share-experience" data-activity-id="17">
+                            <a href="../share-your-experience.html" id="share-link" class="btn-share-experience">
                                 Share your experience
                             </a>
                         </div>
@@ -94,26 +100,26 @@
                     <h2 id="gallery-heading" class="activity-gallery-title">Photographs</h2>
                     <div class="activity-gallery-columns">
                         <div class="gallery-column">
-                            <a href="../img/activities/palio-2026.jpg" class="gallery-item" target="_blank" rel="noopener">
+                            <a href="../img/activities/palio-2026.jpg" id="gallery-link-1" class="gallery-item" target="_blank" rel="noopener">
                                 <img src="../img/activities/palio-2026-thumb.jpg" alt="Palio 2026 main visual">
                             </a>
-                            <a href="../img/gallery/sports-and-health-3.jpg" class="gallery-item" target="_blank" rel="noopener">
+                            <a href="../img/gallery/sports-and-health-3.jpg" id="gallery-link-2" class="gallery-item" target="_blank" rel="noopener">
                                 <img src="../img/gallery/sports-and-health-3-thumb.jpg" alt="Sports and health photograph 3">
                             </a>
                         </div>
                         <div class="gallery-column">
-                            <a href="../img/gallery/sports-and-health-1.jpg" class="gallery-item" target="_blank" rel="noopener">
+                            <a href="../img/gallery/sports-and-health-1.jpg" id="gallery-link-3" class="gallery-item" target="_blank" rel="noopener">
                                 <img src="../img/gallery/sports-and-health-1-thumb.jpg" alt="Sports and health photograph 1">
                             </a>
-                            <a href="../img/gallery/sports-and-health-4.jpg" class="gallery-item" target="_blank" rel="noopener">
+                            <a href="../img/gallery/sports-and-health-4.jpg" id="gallery-link-4" class="gallery-item" target="_blank" rel="noopener">
                                 <img src="../img/gallery/sports-and-health-4-thumb.jpg" alt="Sports and health photograph 4">
                             </a>
                         </div>
                         <div class="gallery-column">
-                            <a href="../img/gallery/sports-and-health-2.jpg" class="gallery-item" target="_blank" rel="noopener">
+                            <a href="../img/gallery/sports-and-health-2.jpg" id="gallery-link-5" class="gallery-item" target="_blank" rel="noopener">
                                 <img src="../img/gallery/sports-and-health-2-thumb.jpg" alt="Sports and health photograph 2">
                             </a>
-                            <a href="../img/gallery/sports-and-health-5.jpg" class="gallery-item" target="_blank" rel="noopener">
+                            <a href="../img/gallery/sports-and-health-5.jpg" id="gallery-link-6" class="gallery-item" target="_blank" rel="noopener">
                                 <img src="../img/gallery/sports-and-health-5-thumb.jpg" alt="Sports and health photograph 5">
                             </a>
                         </div>
@@ -150,6 +156,7 @@
         </footer>
 
         <script>var raizDoSite = "../";</script>
+        <script>var idDaAtividade = 17;</script>
         <script src="../js/dados.js"></script>
         <script src="../js/pesquisa.js"></script>
         <script src="../js/detalhe.js"></script>
