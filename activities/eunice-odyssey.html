@@ -5,6 +5,8 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>EUNICE Odyssey — EUNICE Portfolio</title>
         <meta name="description" content="A virtual escape room taking players on a time-travel adventure across the ten EUNICE countries, with an on-campus activity at the University of Cantabria.">
+        <meta name="author" content="Ana Pereira, Bárbara Oliveira, Beatriz Oliveira and Raquel Almeida">
+        <meta name="keywords" content="EUNICE, EUNICE Odyssey, 2026, virtual escape room, Santander, Culture and Arts, European Values">
         <link rel="icon" href="../img/favicon.png" type="image/png">
         <link rel="stylesheet" href="../css/estilos.css">
     </head>
@@ -59,7 +61,7 @@
                         <h1 class="activity-detail-title">EUNICE Odyssey</h1>
 
                         <p class="activity-coordinated">
-                            Online + on-campus at the University of Cantabria, Santander, Spain
+                            Coordinated by UC, on-campus at the University of Cantabria, Santander, Spain
                         </p>
 
                         <div class="activity-meta-line">
@@ -78,12 +80,19 @@
                             A virtual escape room taking players on a time-travel adventure across the ten EUNICE countries, with an on-campus activity at the University of Cantabria.
                         </p>
 
-                        <div id="activity-long-text" class="activity-long-description"></div>
+                        <div id="activity-long-text" class="activity-long-description">
+                            <p>
+                                Players travelled virtually through the ten EUNICE countries, finding clues, solving puzzles and answering questions about each country's culture, history and notable figures. The goal was to finish the journey in the shortest possible time.
+                            </p>
+                            <p>
+                                The on-campus activity at the University of Cantabria took place the day before Europe Day.
+                            </p>
+                        </div>
 
-                        <button type="button" id="btn-toggle-description" class="btn-show-more" aria-expanded="false" aria-controls="activity-long-text" hidden>Show more &darr;</button>
+                        <button type="button" id="btn-toggle-description" class="btn-show-more" aria-expanded="false" aria-controls="activity-long-text" style="display: none">Show more &darr;</button>
 
                         <div class="activity-share-box">
-                            <a href="../share-your-experience.html" class="btn-share-experience" data-activity-id="16">
+                            <a href="../share-your-experience.html" id="share-link" class="btn-share-experience">
                                 Share your experience
                             </a>
                         </div>
@@ -94,26 +103,26 @@
                     <h2 id="gallery-heading" class="activity-gallery-title">Photographs</h2>
                     <div class="activity-gallery-columns">
                         <div class="gallery-column">
-                            <a href="../img/activities/eunice-odyssey.jpg" class="gallery-item" target="_blank" rel="noopener">
+                            <a href="../img/activities/eunice-odyssey.jpg" id="gallery-link-1" class="gallery-item" target="_blank" rel="noopener">
                                 <img src="../img/activities/eunice-odyssey-thumb.jpg" alt="EUNICE Odyssey main visual">
                             </a>
-                            <a href="../img/gallery/culture-and-arts-3.jpg" class="gallery-item" target="_blank" rel="noopener">
+                            <a href="../img/gallery/culture-and-arts-3.jpg" id="gallery-link-2" class="gallery-item" target="_blank" rel="noopener">
                                 <img src="../img/gallery/culture-and-arts-3-thumb.jpg" alt="Culture and arts photograph 3">
                             </a>
                         </div>
                         <div class="gallery-column">
-                            <a href="../img/gallery/culture-and-arts-1.jpg" class="gallery-item" target="_blank" rel="noopener">
+                            <a href="../img/gallery/culture-and-arts-1.jpg" id="gallery-link-3" class="gallery-item" target="_blank" rel="noopener">
                                 <img src="../img/gallery/culture-and-arts-1-thumb.jpg" alt="Culture and arts photograph 1">
                             </a>
-                            <a href="../img/gallery/culture-and-arts-4.jpg" class="gallery-item" target="_blank" rel="noopener">
+                            <a href="../img/gallery/culture-and-arts-4.jpg" id="gallery-link-4" class="gallery-item" target="_blank" rel="noopener">
                                 <img src="../img/gallery/culture-and-arts-4-thumb.jpg" alt="Culture and arts photograph 4">
                             </a>
                         </div>
                         <div class="gallery-column">
-                            <a href="../img/gallery/culture-and-arts-2.jpg" class="gallery-item" target="_blank" rel="noopener">
+                            <a href="../img/gallery/culture-and-arts-2.jpg" id="gallery-link-5" class="gallery-item" target="_blank" rel="noopener">
                                 <img src="../img/gallery/culture-and-arts-2-thumb.jpg" alt="Culture and arts photograph 2">
                             </a>
-                            <a href="../img/gallery/culture-and-arts-5.jpg" class="gallery-item" target="_blank" rel="noopener">
+                            <a href="../img/gallery/culture-and-arts-5.jpg" id="gallery-link-6" class="gallery-item" target="_blank" rel="noopener">
                                 <img src="../img/gallery/culture-and-arts-5-thumb.jpg" alt="Culture and arts photograph 5">
                             </a>
                         </div>
@@ -150,6 +159,7 @@
         </footer>
 
         <script>var raizDoSite = "../";</script>
+        <script>var idDaAtividade = 16;</script>
         <script src="../js/dados.js"></script>
         <script src="../js/pesquisa.js"></script>
         <script src="../js/detalhe.js"></script>
